@@ -43,9 +43,7 @@
 
         settings = {
           general = {
-            disable_loading_bar = true;
             hide_cursor = true;
-            grace = 0;
             immediate_render = true;
           };
 
@@ -54,10 +52,12 @@
             date
           ];
 
+          animations.enabled = false;
+
           input-field = [
             {
               size = "20%, 5%";
-              outline_thickness = 2.5;
+              outline_thickness = 3;
 
               dots_size = 0.3;
               dots_spacing = 0.2;

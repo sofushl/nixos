@@ -20,8 +20,14 @@
       ];
 
       security.pam.services = {
-        login.enableGnomeKeyring = true;
-        greetd.enableGnomeKeyring = true;
+        login = {
+          enableGnomeKeyring = true;
+          fprintAuth = false;
+        };
+        greetd = {
+          enableGnomeKeyring = true;
+          fprintAuth = false;
+        };
         hyprlock = {
           enable = true;
           enableGnomeKeyring = true;

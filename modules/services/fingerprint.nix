@@ -3,10 +3,19 @@
 
 {
   flake.nixosModules.fingerprint =
-    { userconf, pkgs, ... }:
+    {
+      userconf,
+      pkgs,
+      lib,
+      ...
+    }:
     {
       services.fprintd.enable = true;
-      security.pam.services.hyprlock.fprintAuth = false;
+      security.pam.services = {
+        login.fprintAuth = lib.mkForce true;
+        greetd.fprintAuth = lib.mkForce true;
+        hyprlock.fprintAuth = lib.mkForce true;
+      };
     };
 
   flake.homeModules.fingerprint =

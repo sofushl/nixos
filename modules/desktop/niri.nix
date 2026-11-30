@@ -58,7 +58,7 @@
 
       systemd.user.services.polkit-gnome-authentication-agent-1 = {
         Unit = {
-          Description = "polkit-gnome-authentication-agent-1";
+          Description = "Polkit gnome authentication agent";
           Wants = [ "graphical-session.target" ];
           After = [ "graphical-session.target" ];
         };
