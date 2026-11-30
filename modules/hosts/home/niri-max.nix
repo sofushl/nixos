@@ -8,6 +8,7 @@
       obsidian
       vscodium
       bun
+      docker
     ];
 
     home.packages = with pkgs; [

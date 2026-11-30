@@ -43,7 +43,6 @@
         ".config/opencode"
 
         ".claude"
-        ".local/share/docker"
       ];
 
       files = [

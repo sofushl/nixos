@@ -19,11 +19,16 @@
         useNautilus = true;
       };
 
-      services.greetd = {
-        enable = true;
-        settings.default_session = {
-          command = "${pkgs.niri}/bin/niri-session";
-          user = userconf.username;
+      services = {
+        gnome.gnome-keyring.enable = true;
+        udisks2.enable = true;
+
+        greetd = {
+          enable = true;
+          settings.default_session = {
+            command = "${pkgs.niri}/bin/niri-session";
+            user = userconf.username;
+          };
         };
       };
 

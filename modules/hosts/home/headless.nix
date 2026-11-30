@@ -9,7 +9,6 @@
       user
 
       bitwarden
-      docker
       neovim
       yazi
       claude

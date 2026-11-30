@@ -32,6 +32,7 @@
         wlrWhichKey
         theme
         xdg
+        udiskie
       ];
 
       home = {

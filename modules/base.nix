@@ -36,7 +36,16 @@
 
       boot.kernelPackages = pkgs.linuxPackages_latest;
 
-      networking.hostName = userconf.host;
+      networking = {
+        hostName = userconf.host;
+        nftables.enable = true;
+        firewall = {
+          enable = true;
+          rejectPackets = false;
+          logRefusedConnections = false;
+          logRefusedPackets = false;
+        };
+      };
       system.stateVersion = userconf.state;
 
       nix = {
@@ -66,7 +75,6 @@
             variant = "nodeadkeys";
           };
         };
-        gnome.gnome-keyring.enable = true;
 
         logind.settings.Login = {
           HandlePowerKey = "ignore";
@@ -74,7 +82,6 @@
         };
 
         thermald.enable = true;
-        udisks2.enable = true;
 
         fstrim = {
           enable = true;
@@ -98,8 +105,6 @@
           viAlias = true;
           vimAlias = true;
         };
-
-        nix-ld.enable = true;
 
         git = {
           enable = true;
@@ -127,17 +132,6 @@
       ...
     }:
     {
-      services.udiskie = {
-        enable = true;
-        automount = true;
-        settings = {
-          program_options = {
-            udisks_version = 2;
-          };
-          icon_names.media = [ "media-optical" ];
-        };
-      };
-
       programs.home-manager = {
         enable = true;
       };
