@@ -7,7 +7,7 @@
       enable = true;
       cli.enable = true;
       vaults.NTNU = {
-        target = "${userconf.cloud}/Documents/NTNU";
+        target = "Documents/NTNU";
       };
     };
   };
