@@ -24,9 +24,15 @@
         udisks2.enable = true;
         greetd = {
           enable = true;
-          settings.initial_session = {
-            command = "${pkgs.niri}/bin/niri-session";
-            user = userconf.username;
+          settings = {
+            initial_session = {
+              command = "${pkgs.niri}/bin/niri-session";
+              user = userconf.username;
+            };
+            default_session = {
+              command = "${pkgs.niri}/bin/niri-session";
+              user = userconf.username;
+            };
           };
         };
       };
