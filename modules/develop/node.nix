@@ -12,6 +12,18 @@
 
     # RECOMMENDED PRESERVATION OF "$HOME/.npmrc" "$HOME/.npm/"
 
+    let
+
+      libs = with pkgs; [
+        webkitgtk_4_1
+        libsoup_3
+        glib
+        libayatana-appindicator
+        gtk3
+        cairo
+        gdk-pixbuf
+      ];
+    in
     {
       programs.npm = {
         enable = true;
@@ -25,6 +37,11 @@
           update-notifier=false
           fund=false
         '';
+      };
+
+      programs.nix-ld = {
+        enable = true;
+        libraries = libs;
       };
     };
 
