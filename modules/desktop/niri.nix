@@ -162,6 +162,7 @@
           gestures.hot-corners.top-right = { };
 
           switch-events.lid-close.spawn = lock;
+          spawn-at-startup = lock;
 
           binds = {
             # Core apps

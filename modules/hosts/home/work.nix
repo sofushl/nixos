@@ -32,6 +32,7 @@
     ];
 
     programs.hyprlock.package = lib.mkForce null;
+    wayland.windowManager.niri.settings.spawn-at-startup = lib.mkForce [ ];
     wayland.windowManager.niri.settings._children = lib.mkForce [
       {
         output = {
