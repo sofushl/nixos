@@ -45,6 +45,8 @@
           general = {
             disable_loading_bar = true;
             hide_cursor = true;
+            grace = 0;
+            immediate_render = true;
           };
 
           label = [
@@ -76,7 +78,7 @@
           background = [
             {
               path = "screenshot";
-              blur_passes = 2;
+              blur_passes = 3;
             }
           ];
         };
