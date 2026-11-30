@@ -141,10 +141,13 @@
 
                 after=$(git rev-parse HEAD)
                 echo "after:  $after"
-                if [ "$before" != "$after" ]; then
+                deployed=$(cat .deployed-commit 2>/dev/null || true)
+
+                if [ "$deployed" != "$after" ]; then
                   ${service.build}
                   ${if (service.start == null) then "" else "systemctl restart app-${service.name}.service"}
                   
+                  printf '%s\n' "$after" > .deployed-commit
                 fi
               fi
             '';
