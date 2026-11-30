@@ -18,15 +18,7 @@
           isNormalUser = true;
           description = userconf.displayname;
 
-          extraGroups = [
-            "wheel"
-            "networkmanager"
-            "storage"
-            "dialout"
-            "input"
-            "minecraft"
-            "satisfactory"
-          ];
+          extraGroups = [ "wheel" ];
 
           hashedPasswordFile = "/var/lib/secrets/${userconf.username}.hash";
 
@@ -37,7 +29,7 @@
       };
     };
 
-  flake.nixosModules.home = { userconf, spkg, ... }: {
+  flake.nixosModules.home = { userconf, ... }: {
 
     imports = [ inputs.home-manager.nixosModules.home-manager ];
 
@@ -45,7 +37,7 @@
       useGlobalPkgs = true;
       useUserPackages = true;
       backupFileExtension = "back";
-      extraSpecialArgs = { inherit userconf inputs spkg; };
+      extraSpecialArgs = { inherit userconf inputs; };
       users.${userconf.username}.imports = [
         self.homeModules.${userconf.home}
       ]

@@ -10,6 +10,8 @@
         interface = userconf.wifiboard;
       };
 
+      users.users.${userconf.username}.extraGroups = [ "networkmanager" ];
+
       networking.networkmanager = {
         enable = true;
 

@@ -15,6 +15,8 @@
         PermitRootLogin = "no";
         AllowUsers = [ userconf.username ];
         X11Forwarding = false;
+        MaxAuthTries = 3;
+        LoginGraceTime = 10;
       };
     };
   };

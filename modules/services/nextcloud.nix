@@ -18,7 +18,6 @@
         https = true;
         database.createLocally = true;
         package = pkgs.nextcloud35;
-        phpPackage = pkgs.php84;
 
         config = {
           dbtype = "pgsql";
@@ -31,7 +30,6 @@
           default_phone_region = "NO";
           integrity.check.disabled = false;
           log_type = "file";
-          trusted_proxies = [ "192.168.1.1" ];
           overwriteprotocol = "https";
         };
 
@@ -65,17 +63,13 @@
             add_header X-Permitted-Cross-Domain-Policies none;
             add_header X-Frame-Options sameorigin;
             add_header Referrer-Policy no-referrer;
-            # allow 192.168.0.0/16;
-            # allow 127.0.0.1;
-            # allow ::1;
+            allow 192.168.0.0/16;
+            allow 127.0.0.1;
+            allow ::1;
             # deny all;
           '';
         };
       };
-
-      systemd.tmpfiles.rules = [
-        "Z /var/lib/nextcloud   0750 nextcloud nextcloud -"
-      ];
 
       services.postgresql = {
         enable = true;

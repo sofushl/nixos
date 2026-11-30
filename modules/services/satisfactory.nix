@@ -15,7 +15,7 @@
       configDir = "${installDir}/FactoryGame/Saved/Config/LinuxServer";
       beta = false;
       address = "0.0.0.0";
-      maxPlayers = 5;
+      maxPlayers = 6;
       autoPause = true;
       autoSaveOnDisconnect = true;
     in
@@ -30,6 +30,8 @@
       users.groups.satisfactory = {
         gid = 9134;
       };
+
+      users.users.${userconf.username}.extraGroups = [ "satisfactory" ];
 
       networking.firewall = {
         allowedUDPPorts = [ 7777 ];
