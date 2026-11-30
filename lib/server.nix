@@ -1,4 +1,4 @@
-{ pkgs, spkg, ... }:
+{ pkgs, ... }:
 
 rec {
   topDom = "sofus.privatedns.org";
@@ -85,7 +85,7 @@ rec {
       domain = rgbDom;
       env = {
         CARGO_HOME = "/var/www/LightsUI/.cargo";
-        PKG_CONFIG_PATH = "${spkg.openssl.dev}/lib/pkgconfig";
+        PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
       };
       pack = with pkgs; [
         cargo
@@ -116,9 +116,9 @@ rec {
       domain = emailApi;
       env = {
         CARGO_HOME = "/var/www/email-backend/.cargo";
-        PKG_CONFIG_PATH = "${spkg.openssl.dev}/lib/pkgconfig";
+        PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
       };
-      pack = with spkg; [
+      pack = with pkgs; [
         cargo
         rustc
         stdenv.cc

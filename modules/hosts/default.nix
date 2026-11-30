@@ -37,27 +37,20 @@ let
         cudaSupport = nvidia;
       };
     };
-    spkg = import inputs.stablepkgs {
-      system = "x86_64-linux";
-      config = {
-        allowUnfree = true;
-        cudaSupport = nvidia;
-      };
-    };
   };
 in
 {
   flake.nixosConfigurations = builtins.mapAttrs (
     hostname: sysconf:
     let
-      inherit (mkPkgs sysconf.nvidia) pkgs spkg;
-      serverconf = import ../../lib/server.nix { inherit pkgs spkg; };
+      inherit (mkPkgs sysconf.nvidia) pkgs;
+      serverconf = import ../../lib/server.nix { inherit pkgs; };
     in
     inputs.nixpkgs.lib.nixosSystem {
       system = sysconf.system;
 
       specialArgs = {
-        inherit inputs spkg;
+        inherit inputs;
         userconf =
           theme // sshkeys // stripNulls (resolvehome.${sysconf.home}) // sysconf // serverconf // secrets;
       };
@@ -73,14 +66,14 @@ in
   flake.homeConfigurations = builtins.mapAttrs (
     type: homeconf:
     let
-      inherit (mkPkgs homeconf.nvidia) pkgs spkg;
-      serverconf = import ../../lib/server.nix { inherit pkgs spkg; };
+      inherit (mkPkgs homeconf.nvidia) pkgs;
+      serverconf = import ../../lib/server.nix { inherit pkgs; };
     in
     inputs.home-manager.lib.homeManagerConfiguration {
       inherit pkgs;
 
       extraSpecialArgs = {
-        inherit inputs spkg;
+        inherit inputs;
         userconf = homeconf // theme // sshkeys // serverconf;
       };
 
