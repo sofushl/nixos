@@ -13,7 +13,7 @@
     let
       rcloneExe = lib.getExe config.programs.rclone.package;
       bisyncCmd = lib.concatStringsSep " --exclude " [
-        "${rcloneExe} bisync nextcloud: ${userconf.cloud} --resilient --recover --conflict-resolve newer"
+        "${rcloneExe} bisync nextcloud: ${userconf.cloud} --resilient --recover --conflict-resolve newer --checkers 2 --tpslimit 10"
         "'.venv'"
         "'node_modules'"
         "'.Trash-*'"
@@ -72,6 +72,8 @@
         };
         Service = {
           Type = "oneshot";
+          Nice = 19;
+          IOSchedulingClass = "idle";
           StateDirectory = "rclone-bisync";
           ExecStart = bisyncCmd;
           ExecStartPost = "${pkgs.runtimeShell} -c '${pkgs.coreutils}/bin/date > %S/rclone-bisync/last-success'";

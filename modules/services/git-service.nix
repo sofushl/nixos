@@ -131,6 +131,11 @@
                 ${service.build}
                 ${if (service.start == null) then "" else "systemctl restart app-${service.name}.service"}
               else
+                remote=$(git -C /var/www/${service.name} ls-remote origin HEAD | cut -f1)
+                if [ "$remote" = "$(cat /var/www/${service.name}/.deployed-commit 2>/dev/null || true)" ]; then
+                  exit 0
+                fi
+
                 before=$(git -C /var/www/${service.name} rev-parse HEAD)
                 echo "before: $before"
                 git -C /var/www/${service.name} fetch origin
@@ -153,6 +158,9 @@
             '';
             serviceConfig = hardening service // {
               Type = "oneshot";
+              Nice = 19;
+              IOSchedulingClass = "idle";
+              CPUQuota = "200%";
               EnvironmentFile = lib.mkIf (service ? envFile) service.envFile;
             };
           };
@@ -190,8 +198,9 @@
             wantedBy = [ "timers.target" ];
             timerConfig = {
               OnStartupSec = "1m";
-              OnUnitActiveSec = "5m";
-              RandomizedDelaySec = "30s";
+              OnUnitActiveSec = "10m";
+              RandomizedDelaySec = "2m";
+              AccuracySec = "1m";
             };
           };
         }) gitServices

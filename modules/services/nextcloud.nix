@@ -51,6 +51,25 @@
         autoUpdateApps.enable = true;
 
         caching.redis = true;
+
+        poolSettings = {
+          pm = "dynamic";
+          "pm.max_requests" = "500";
+          "pm.status_path" = "/status";
+          "pm.max_children" = "6";
+          "pm.start_servers" = "2";
+          "pm.min_spare_servers" = "1";
+          "pm.max_spare_servers" = "3";
+        };
+      };
+
+      systemd.services.phpfpm-nextcloud.serviceConfig = {
+        Nice = 10;
+        CPUQuota = "300%";
+      };
+      systemd.services.postgresql.serviceConfig = {
+        Nice = 10;
+        CPUQuota = "200%";
       };
 
       services.nginx.virtualHosts = {
