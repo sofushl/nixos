@@ -27,7 +27,7 @@
         locations = { };
       };
       withDefaults = service: serviceDefaults // service;
-      gitServices = map withDefaults (userconf.gitServices ++ userconf.secretServices);
+      gitServices = map withDefaults (userconf.gitServices);
 
       running = lib.filter (service: service.start != null) gitServices;
       forwarded = lib.filter (service: service.domain != null) gitServices;
@@ -37,43 +37,74 @@
         bash
       ];
 
-      user = "git-service";
+      user = service: "app-${lib.toLower service.name}";
       hardening = service: {
-        User = user;
-        Group = user;
+        User = (user service);
+        Group = (user service);
         ProtectSystem = "strict";
         ReadWritePaths = [ "/var/www/${service.name}" ];
         ProtectHome = true;
         PrivateTmp = true;
         NoNewPrivileges = true;
+        PrivateDevices = true;
+
+        ProtectKernelTunables = true;
+        ProtectKernelModules = true;
+        ProtectKernelLogs = true;
+        ProtectControlGroups = true;
+
+        RestrictSUIDSGID = true;
+        RestrictRealtime = true;
+        LockPersonality = true;
+
+        CapabilityBoundingSet = "";
+        AmbientCapabilities = "";
+
+        UMask = "0077";
+
       };
     in
     {
       environment.systemPackages = pack;
 
-      users.users.${user} = {
-        isSystemUser = true;
-        group = user;
-        home = "/var/www";
-      };
-      users.groups.${user} = { };
+      users.users = lib.listToAttrs (
+        map (service: {
+          name = (user service);
+          value = {
+            isSystemUser = true;
+            group = (user service);
+            home = "/var/www/${service.name}";
+          };
+        }) gitServices
+      );
+      users.groups = lib.listToAttrs (
+        map (service: {
+          name = (user service);
+          value = { };
+        }) gitServices
+      );
 
       systemd.tmpfiles.rules = [
         "d /var/www 0755 root root -"
       ]
       ++ lib.concatMap (service: [
-        "d /var/www/${service.name} 0755 ${user} ${user} -"
-        "Z /var/www/${service.name} - ${user} ${user} -"
+        "d /var/www/${service.name} 0755 ${(user service)} ${(user service)} -"
+        "Z /var/www/${service.name} - ${(user service)} ${(user service)} -"
       ]) gitServices;
 
       security.polkit.enable = true;
       security.polkit.extraConfig = ''
         polkit.addRule(function(action, subject) {
-          var units = ${builtins.toJSON (map (service: "app-${service.name}.service") running)};
+          var owners = ${
+            builtins.toJSON (
+              lib.listToAttrs (
+                map (service: lib.nameValuePair "app-${service.name}.service" (user service)) running
+              )
+            )
+          };
           if (action.id == "org.freedesktop.systemd1.manage-units" &&
-              subject.user == "${user}" &&
               action.lookup("verb") == "restart" &&
-              units.indexOf(action.lookup("unit")) >= 0) {
+              owners[action.lookup("unit")] === subject.user) {
             return polkit.Result.YES;
           }
         });
