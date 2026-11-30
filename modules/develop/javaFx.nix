@@ -51,7 +51,15 @@
       };
 
       environment = {
-        systemPackages = [ pkgs.maven ] ++ libs ++ schema;
+        systemPackages =
+          with pkgs;
+          [
+            maven
+            gradle
+            kotlin
+          ]
+          ++ libs
+          ++ schema;
 
         variables = {
           JAVA_HOME = "${pkgs.openjdk}";
