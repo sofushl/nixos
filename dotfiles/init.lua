@@ -22,6 +22,7 @@ vim.lsp.enable({
 	"mcfunction",
 	"xml",
 	"go",
+	"kotlin",
 })
 
 vim.filetype.add({

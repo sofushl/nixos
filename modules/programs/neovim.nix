@@ -104,6 +104,7 @@
           kdlfmt
           yamlfmt
           rustfmt
+          ktfmt
           prettierd
           black
           isort
@@ -128,6 +129,7 @@
           marksman
           mcfunction-lsp
           lemminx
+          kotlin-language-server
         ]
         ++ dependencies;
 

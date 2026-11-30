@@ -4,6 +4,7 @@ require("conform").setup({
 			command = "topcoat",
 			args = { "fmt", "--stdin" },
 		},
+		ktfmt = { prepend_args = { "--kotlinlang-style" } },
 	},
 	formatters_by_ft = {
 		lua = { "stylua" },
@@ -16,6 +17,7 @@ require("conform").setup({
 		yaml = { "yamlfmt" },
 		typst = { "typstyle" },
 		go = { "gofmt" },
+		kotlin = { "ktfmt" },
 	},
 	format_on_save = {
 		timeout_ms = 5000,
