@@ -19,14 +19,14 @@
       zramSwap = {
         enable = true;
         algorithm = "zstd";
-        memoryPercent = 20;
-        priority = 2;
+        memoryPercent = 25;
+        priority = 10;
       };
 
       swapDevices = [
         {
           device = "/persistent/swapfile";
-          size = 16 * 1024;
+          size = 4096;
           priority = 1;
         }
       ];
