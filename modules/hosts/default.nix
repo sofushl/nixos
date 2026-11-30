@@ -15,16 +15,6 @@ let
   homes = import ../../lib/homes.nix;
   resolvehome = builtins.mapAttrs (_: h: homes.default // h) homes.homes;
   stripNulls = lib.filterAttrs (_: v: v != null && v != "");
-  secrets =
-    if builtins.pathExists /etc/nixos/secrets.nix then
-      import /etc/nixos/secrets.nix
-    else
-      {
-        dnsUpdateLinks = [ ];
-        secretServices = [ ];
-      };
-
-  # One nixpkgs instance per system. CUDA is enabled only when the system has NVIDIA.
   mkPkgs = nvidia: {
     pkgs = import inputs.nixpkgs {
       system = "x86_64-linux";
@@ -51,8 +41,7 @@ in
 
       specialArgs = {
         inherit inputs;
-        userconf =
-          theme // sshkeys // stripNulls (resolvehome.${sysconf.home}) // sysconf // serverconf // secrets;
+        userconf = theme // sshkeys // stripNulls (resolvehome.${sysconf.home}) // sysconf // serverconf;
       };
 
       modules = [
@@ -62,7 +51,6 @@ in
     }
   ) resolved;
 
-  # Standalone Home Manager (no NixOS). Uses the nvidia flag of the home entry.
   flake.homeConfigurations = builtins.mapAttrs (
     type: homeconf:
     let

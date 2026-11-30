@@ -14,19 +14,28 @@
         after = [ "network-online.target" ];
         wants = [ "network-online.target" ];
 
-        script = lib.concatMapStringsSep "\n" (
-          link:
-          "${lib.getExe pkgs.wget} -q -O /dev/null --read-timeout=0.0 --waitretry=20 --tries=50 ${lib.escapeShellArg link} || true"
-        ) userconf.dnsUpdateLinks;
-
         serviceConfig = {
           Type = "oneshot";
           DynamicUser = true;
+
+          LoadCredential = [
+            "dns-urls:/var/lib/secrets/dns-urls"
+          ];
+
           ProtectSystem = "strict";
           ProtectHome = true;
           PrivateTmp = true;
           NoNewPrivileges = true;
         };
+
+        script = ''
+          ${pkgs.wget}/bin/wget \
+            --quiet \
+            --timeout=30 \
+            --tries=3 \
+            --output-document=/dev/null \
+            --input-file="$CREDENTIALS_DIRECTORY/dns-urls"
+        '';
       };
 
       systemd.timers.dns-update = {

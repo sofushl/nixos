@@ -38,7 +38,7 @@
           "${userconf.topDom}" = {
             group = config.services.nginx.group;
 
-            extraDomainNames = userconf.domains ++ map (site: site.domain) userconf.secretServices;
+            extraDomainNames = userconf.domains;
           };
         };
       };
@@ -87,14 +87,10 @@
       };
 
       networking = {
-        firewall = {
-          enable = true;
-          allowedTCPPorts = [
-            22
-            80
-            443
-          ];
-        };
+        firewall.allowedTCPPorts = [
+          80
+          443
+        ];
         useDHCP = lib.mkForce false;
       };
     };

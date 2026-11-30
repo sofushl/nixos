@@ -59,22 +59,6 @@ This system is meant for one single user and user configuration relies on [`sofu
 
 All build-time imported packages also reside in `./lib`, see [`pkgs.nix`](./lib/pkgs.nix)
 
-My [server host](./modules/hosts/nixos/T2000.nix) uses a secret import `/etc/nixos/secrets.nix` like this:
-
-``` nix
-{
-  dnsUpdateLinks = [
-    "yourUpdateLink1"
-  ]; # for dynamic ip updater cron job
-
-  secretServices = [
-    {
-        # See git-sites service nixosModule for details
-    }
-  ]; # Used in git-sites service
-}
-```
-
 ### Out of store secrets
 
 Secrets that must not enter the nix store live root owned in
@@ -84,6 +68,7 @@ Secrets that must not enter the nix store live root owned in
 | --- | --- | --- |
 | ```{username}.hash``` | ```mkpin``` | [ ```users.users.*.hashedPasswordFile```](./modules/user.nix) |
 | ```root.hash``` | ```mkpin``` | [ ```users.users.root.hashedPasswordFile```](./modules/base.nix) |
+| ```dns-urls``` | (manual) | the [```dns-updater```](./modules/services/dns-updater.nix) nixosModule, one update URL per line |
 | ```eduroam.env``` | ```mkedupass``` | the [```eduroam```](./modules/services/eduroam.nix) nixosModule |
 
 ```{username}.hash``` is generated at activation with a hash of ```p``` if no
