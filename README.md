@@ -2,6 +2,10 @@
 
 Dendritic flake-parts + import tree based config. Merged history with my old config because it looks better on GitHub profile.
 
+> [!NOTE]
+> | [![AI:W](https://raw.githubusercontent.com/NamtaoProductions/0rwx.com/refs/heads/main/static/50x50/AI-W-50x50.png)](http://0rwx.com) | AI:W AI can and will assist in development of this repository, however the vast mayority is human written, and AI contribution is closely monitored.   |
+> |-|-|
+
 ## Modules
 
 [base.nix](./modules/base.nix) is universal configuration across all hosts, sets up essential and QoL system configuration such as enabling nvim, git and ssh.
@@ -71,14 +75,8 @@ Secrets that must not enter the nix store live root owned in
 | ```dns-urls``` | (manual) | the [```dns-updater```](./modules/services/dns-updater.nix) nixosModule, one update URL per line |
 | ```eduroam.env``` | ```mkedupass``` | the [```eduroam```](./modules/services/eduroam.nix) nixosModule |
 
-```{username}.hash``` is generated at activation with a hash of ```p``` if no
-file has been made, and ```root.hash``` falls back to a copy of it, so a fresh
-install can be logged into with ```p``` until ```mkpin``` is run.
-
 ```eduroam.env``` holds ```EDUROAM_PASSWORD=...``` and is substituted into
-```/run/NetworkManager/system-connections/eduroam.nmconnection``` by
-NetworkManager's ```ensureProfiles```. A literal ```$``` in the password has
-to be written as ```$$```.
+The hashfiles and initialPassword is set as "changeme" when using init configuration for installation.
 
 ## Dotfiles
 
