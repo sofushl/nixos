@@ -20,6 +20,11 @@
       term = userconf.terminal;
       browser = userconf.browser;
       launcher = "fuzzel";
+
+      lock = [
+        "loginctl"
+        "lock-session"
+      ];
     in
     {
 
@@ -33,6 +38,7 @@
         theme
         xdg
         udiskie
+        hypridle
       ];
 
       home = {
@@ -59,7 +65,7 @@
       systemd.user.services.polkit-gnome-authentication-agent-1 = {
         Unit = {
           Description = "Polkit gnome authentication agent";
-          Wants = [ "graphical-session.target" ];
+          PartOf = [ "graphical-session.target" ];
           After = [ "graphical-session.target" ];
         };
         Install = {
@@ -137,8 +143,6 @@
 
           screenshot-path = "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
 
-          spawn-at-startup = [ (lib.getExe pkgs.hyprlock) ];
-
           hotkey-overlay = {
             skip-at-startup = true;
             hide-not-bound = true;
@@ -157,7 +161,7 @@
 
           gestures.hot-corners.top-right = { };
 
-          switch-events.lid-close.spawn = [ "hyprlock" ];
+          switch-events.lid-close.spawn = lock;
 
           binds = {
             # Core apps
@@ -316,14 +320,8 @@
             };
 
             # Sleep
-            "XF86Sleep".spawn = [
-              "hyprlock"
-              "power-off-monitors"
-            ];
-
-            "Mod+Shift+W".spawn = [
-              "hyprlock"
-            ];
+            "XF86Sleep".spawn = lock;
+            "Mod+Shift+W".spawn = lock;
           };
         };
       };

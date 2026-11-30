@@ -1,6 +1,8 @@
 # Copyright (C) 2026 Sofus Højberg Lind
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+{ self, ... }:
+
 # REQUIRES HOME AND NIXOS IMPORT "niri"
 
 {
@@ -19,17 +21,11 @@
         useNautilus = true;
       };
 
+      imports = with self.nixosModules; [ regreet ];
+
       services = {
         gnome.gnome-keyring.enable = true;
         udisks2.enable = true;
-
-        greetd = {
-          enable = true;
-          settings.default_session = {
-            command = "${pkgs.niri}/bin/niri-session";
-            user = userconf.username;
-          };
-        };
       };
 
       xdg.icons.fallbackCursorThemes = [ "Bibata-Modern-Classic" ];
