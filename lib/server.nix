@@ -101,7 +101,7 @@ rec {
           extraConfig = ''
             allow 127.0.0.1;
             allow ::1;
-            allow 192.168.0.0/16;
+            allow 192.168.0.0/24;
             deny all;
           '';
         };

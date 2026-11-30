@@ -60,8 +60,7 @@
         CapabilityBoundingSet = "";
         AmbientCapabilities = "";
 
-        UMask = "0077";
-
+        UMask = if service.start == null && service.domain != null then "0022" else "0077";
       };
     in
     {
