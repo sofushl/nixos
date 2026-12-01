@@ -32,9 +32,9 @@
     };
 
     work = {
-      cloud = "/home/soli/OneDrive";
-      type = "work";
       username = "soli";
+      type = "work";
+      cloud = "/home/soli/Library";
       path = "/home/soli/nixos";
       key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN73JXdOkCMd8Jl34UVaNv5UfyLqwVgU56dD1qHmQSTO soli@Thinkso.nordicsemi.no";
     };

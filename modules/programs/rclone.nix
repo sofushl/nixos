@@ -14,9 +14,8 @@
       rcloneExe = lib.getExe config.programs.rclone.package;
       bisyncCmd = lib.concatStringsSep " --exclude " [
         "${rcloneExe} bisync nextcloud: ${userconf.cloud} --resilient --recover --conflict-resolve newer --checkers 2 --tpslimit 10"
-        "'.venv'"
-        "'node_modules'"
-        "'.Trash-*'"
+        "'node_modules/*'"
+        "'.Trash-1000/*'"
       ];
     in
     {

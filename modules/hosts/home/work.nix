@@ -28,6 +28,7 @@
       claude
       opencode
       bitwarden
+      onedrive
 
     ];
 
