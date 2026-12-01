@@ -12,11 +12,20 @@
     }:
     let
       rcloneExe = lib.getExe config.programs.rclone.package;
-      bisyncCmd = lib.concatStringsSep " --exclude " [
-        "${rcloneExe} bisync nextcloud: ${userconf.cloud} --resilient --recover --conflict-resolve newer --checkers 2 --tpslimit 10"
-        "'node_modules/*'"
-        "'.Trash-1000/*'"
-      ];
+      bisyncFlags = {
+        resilient = true;
+        recover = true;
+        conflict-resolve = "newer";
+        checkers = 2;
+        tpslimit = 10;
+        exclude = [
+          "node_modules/*"
+          ".Trash-1000/*"
+        ];
+      };
+      bisyncCmd = "${rcloneExe} bisync nextcloud: ${userconf.cloud} ${
+        lib.concatStringsSep " " (lib.cli.toCommandLineGNU { } bisyncFlags)
+      }";
     in
     {
 
@@ -68,11 +77,10 @@
         Unit = {
           Description = "Bisync ${userconf.cloud} with Nextcloud";
           OnFailure = [ "unit-status-failure-notify@%n.service" ];
+          X-RestartIfChanged = false;
         };
         Service = {
           Type = "oneshot";
-          Nice = 19;
-          IOSchedulingClass = "idle";
           StateDirectory = "rclone-bisync";
           ExecStart = bisyncCmd;
           ExecStartPost = "${pkgs.runtimeShell} -c '${pkgs.coreutils}/bin/date > %S/rclone-bisync/last-success'";
