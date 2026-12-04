@@ -2,29 +2,23 @@
 
 rec {
   topDom = "sofus.privatedns.org";
-  apiDom = "api.${topDom}";
-
   cloudDom = "cloud.${topDom}";
   aiDom = "ai.${topDom}";
   mcDom = "mc.${topDom}";
   rgbDom = "rgb.${topDom}";
   sfDom = "sf.${topDom}";
   vaultDom = "vault.${topDom}";
-
-  emailApi = "email.${apiDom}";
+  itpDom = "itp.${topDom}";
 
   domains = [
     topDom
-    apiDom
-
     cloudDom
     aiDom
     mcDom
     rgbDom
     sfDom
     vaultDom
-
-    emailApi
+    itpDom
   ];
 
   gitServices = [
@@ -49,16 +43,27 @@ rec {
           tryFiles = "$uri $uri/ /index.html";
         };
         "/email" = {
-          proxyPass = "https://email.api.sofus.privatedns.org/email";
-          recommendedProxySettings = false;
-          extraConfig = ''
-            proxy_ssl_server_name on;
-            proxy_set_header Host email.api.sofus.privatedns.org;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header X-Forwarded-Proto $scheme;
-          '';
+          proxyPass = "http://127.0.0.1:3012";
         };
       };
+    }
+    {
+      name = "email-backend";
+      repo = "https://github.com/sofushl/email-backend.git";
+      start = "./target/release/email-backend";
+      build = "cargo build --release --locked";
+      port = 3012;
+      env = {
+        CARGO_HOME = "/var/www/email-backend/.cargo";
+        PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
+      };
+      pack = with pkgs; [
+        cargo
+        rustc
+        stdenv.cc
+        pkg-config
+        openssl
+      ];
     }
     {
       name = "AbaCordium";
@@ -104,30 +109,6 @@ rec {
             allow 192.168.1.0/24;
             deny all;
           '';
-        };
-      };
-    }
-    {
-      name = "email-backend";
-      repo = "https://github.com/sofushl/email-backend.git";
-      start = "./target/release/email-backend";
-      build = "cargo build --release --locked";
-      port = 3000;
-      domain = emailApi;
-      env = {
-        CARGO_HOME = "/var/www/email-backend/.cargo";
-        PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
-      };
-      pack = with pkgs; [
-        cargo
-        rustc
-        stdenv.cc
-        pkg-config
-        openssl
-      ];
-      locations = {
-        "/" = {
-          proxyPass = "http://127.0.0.1:3000";
         };
       };
     }
