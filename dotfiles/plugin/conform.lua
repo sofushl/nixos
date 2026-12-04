@@ -12,6 +12,8 @@ require("conform").setup({
 		rust = { "rustfmt", "topcoat" },
 		javascript = { "prettierd" },
 		typescript = { "prettierd" },
+		json = { "prettierd" },
+		markdown = { "prettierd" },
 		nix = { "nixfmt" },
 		kdl = { "kdlfmt" },
 		yaml = { "yamlfmt" },
