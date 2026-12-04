@@ -117,6 +117,7 @@
           # LSP
           pyright
           lua-language-server
+          oxlint
           nil
           jdt-language-server
           ty

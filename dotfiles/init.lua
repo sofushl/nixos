@@ -14,6 +14,7 @@ vim.lsp.enable({
 	"json",
 	"lua",
 	"markdown",
+	"oxlint",
 	"tailwind",
 	"typescript",
 	"yaml",
