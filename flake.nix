@@ -5,7 +5,7 @@
     inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree [ ./modules ]);
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
