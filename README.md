@@ -3,8 +3,7 @@
 Dendritic flake-parts + import tree based config. Merged history with my old config because it looks better on GitHub profile.
 
 > [!NOTE]
-> | [![AI:W](https://raw.githubusercontent.com/NamtaoProductions/0rwx.com/refs/heads/main/static/50x50/AI-W-50x50.png)](http://0rwx.com) | AI:W AI can and will assist in development of this repository, however the vast mayority is human written, and AI contribution is closely monitored.   |
-> |-|-|
+> **[AI:W](https://0rwx.com/)** AI can and will assist in the nix development of this repository, however the vast mayority is human written, and AI contribution is closely monitored.
 
 ## Modules
 
