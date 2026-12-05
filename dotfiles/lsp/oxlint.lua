@@ -1,5 +1,5 @@
 return {
-	cmd = { "oxlint", "--lsp" },
+	cmd = { "oxlint", "--lsp", "--type-aware", "--import-plugin" },
 	filetypes = {
 		"javascript",
 		"javascriptreact",

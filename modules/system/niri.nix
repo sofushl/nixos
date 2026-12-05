@@ -13,10 +13,16 @@
       ...
     }:
     {
-      programs.niri = {
-        enable = true;
-        package = pkgs.niri;
-        useNautilus = true;
+      programs = {
+        niri = {
+          enable = true;
+          package = pkgs.niri;
+          useNautilus = true;
+        };
+        appimage = {
+          enable = true;
+          binfmt = true;
+        };
       };
 
       services = {
