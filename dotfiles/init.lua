@@ -1,7 +1,6 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
--- LSP enabling
 vim.lsp.enable({
 	"python",
 	"asm",
@@ -39,7 +38,6 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
--- Formatting option
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.softtabstop = 4

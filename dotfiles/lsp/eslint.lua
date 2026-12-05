@@ -21,9 +21,6 @@ return {
 				},
 			}, { bufnr = bufnr })
 		end, {})
-
-		-- Fixes on save come from conform (eslint_d) in ESLint repos; no LSP save hook here,
-		-- to avoid applying the same fixes twice.
 	end,
 	root_dir = function(bufnr, on_dir)
 		local root_file_patterns = {
@@ -63,10 +60,7 @@ return {
 		problems = {
 			shortenToSingleLine = false,
 		},
-		-- nodePath configures the directory in which the eslint server should start its node_modules resolution.
-		-- This path is relative to the workspace folder (root dir) of the server instance.
 		nodePath = "",
-		-- use the workspace folder location or the file location (if no workspace folder is open) as the working directory
 		workingDirectory = { mode = "location" },
 		codeAction = {
 			disableRuleComment = {
@@ -79,9 +73,6 @@ return {
 		},
 	},
 	before_init = function(_, config)
-		-- The "workspaceFolder" is a VSCode concept. It limits how far the
-		-- server will traverse the file system when locating the ESLint config
-		-- file (e.g., .eslintrc).
 		local root_dir = config.root_dir
 
 		if root_dir then
@@ -90,24 +81,6 @@ return {
 				uri = root_dir,
 				name = vim.fn.fnamemodify(root_dir, ":t"),
 			}
-
-			-- Support flat config
-			local flat_config_files = {
-				"eslint.config.js",
-				"eslint.config.mjs",
-				"eslint.config.cjs",
-				"eslint.config.ts",
-				"eslint.config.mts",
-				"eslint.config.cts",
-			}
-			for _, file in ipairs(flat_config_files) do
-				if vim.fn.filereadable(root_dir .. "/" .. file) == 1 then
-					config.settings.experimental = config.settings.experimental or {}
-					break
-				end
-			end
-
-			-- Support Yarn2 (PnP) projects
 		end
 	end,
 	handlers = {
@@ -121,7 +94,7 @@ return {
 			if not result then
 				return
 			end
-			return 4 -- approved
+			return 4
 		end,
 		["eslint/probeFailed"] = function()
 			vim.notify("[lspconfig] ESLint probe failed.", vim.log.levels.WARN)
