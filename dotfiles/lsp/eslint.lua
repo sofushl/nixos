@@ -22,10 +22,8 @@ return {
 			}, { bufnr = bufnr })
 		end, {})
 
-		vim.api.nvim_create_autocmd("BufWritePre", {
-			buffer = bufnr,
-			command = "LspEslintFixAll",
-		})
+		-- Fixes on save come from conform (eslint_d) in ESLint repos; no LSP save hook here,
+		-- to avoid applying the same fixes twice.
 	end,
 	root_dir = function(bufnr, on_dir)
 		local root_file_patterns = {

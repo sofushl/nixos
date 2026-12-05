@@ -113,6 +113,7 @@
           stylua
           prettierd
           eslint_d
+          oxfmt
 
           # LSP
           pyright
