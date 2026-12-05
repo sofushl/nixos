@@ -34,6 +34,22 @@ require("conform").setup({
 			stdin = true,
 		},
 		prettierd = { require_cwd = true },
+		eslint_d = {
+			command = "env",
+			args = function(_, ctx)
+				return {
+					"-i",
+					"PATH=" .. vim.env.PATH,
+					"HOME=" .. vim.env.HOME,
+					"ESLINT_D_IDLE=240",
+					"eslint_d",
+					"--fix-to-stdout",
+					"--stdin",
+					"--stdin-filename",
+					ctx.filename,
+				}
+			end,
+		},
 	},
 	formatters_by_ft = {
 		javascript = js_ts_formatters,

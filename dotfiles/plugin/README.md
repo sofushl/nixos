@@ -26,6 +26,8 @@ Format on save, 15 s timeout (cold `eslint_d` and `prettierd` took about 6.7 s, 
 
 JS/TS: with an ESLint config, `eslint_d` then `prettierd`. Otherwise `prettierd` if a Prettier config exists, else `oxfmt`.
 
+`eslint_d` runs with a fixed minimal environment (`env -i`) and `ESLINT_D_IDLE=240`. It keys its daemon on the environment, so Neovim and every caller share one warm daemon for 4 hours. Without this, each session started a cold daemon.
+
 #### [keymap](./keymap.lua)
 All keymaps. Snacks pickers use `<leader>f` (files), `<leader>s` (search), `<leader>g` (git, GitHub) and `g` (LSP). `<leader>u` toggles. `j`/`k` move by display line. `å ¨ ø æ` are remapped for a Norwegian layout. `h`/`l` wrap lines. `<C-h/j/k/l>` move between tmux panes and splits.
 
