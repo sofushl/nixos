@@ -105,6 +105,9 @@
             "Read(**/*.age)"
             "Read(~/.ssh/**)"
             "Read(~/.gnupg/**)"
+            "Read(~/.claude/.credentials.json)"
+            "Read(~/.netrc)"
+            "Read(**/*.pem)"
             "Bash(rm -rf /*)"
           ];
 
@@ -115,6 +118,10 @@
             "Bash(nix-collect-garbage *)"
             "Bash(git push *)"
             "Bash(git reset --hard *)"
+            "Bash(git clean *)"
+            "Bash(git restore *)"
+            "Bash(git * --output*)"
+            "Bash(nix eval * --write-to*)"
           ];
 
           permissions.allow = [
@@ -149,7 +156,6 @@
             # Filesystem and host metadata
             "Bash(ls *)"
             "Bash(stat *)"
-            "Bash(tree *)"
             "Bash(df *)"
             "Bash(du *)"
             "Bash(readlink *)"
@@ -167,6 +173,9 @@
             "Bash(systemctl list-units *)"
             "Bash(systemctl is-active *)"
             "Bash(systemctl is-enabled *)"
+
+            "WebSearch"
+            "mcp__plugin_hm_nixos__nix"
           ];
         };
 
