@@ -19,10 +19,6 @@
           package = pkgs.niri;
           useNautilus = true;
         };
-        appimage = {
-          enable = true;
-          binfmt = true;
-        };
       };
 
       services = {

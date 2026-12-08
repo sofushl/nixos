@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Sofus Højberg Lind
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-{ inputs, ... }: {
+{ ... }: {
   flake.nixosModules.gaming =
     {
       pkgs,
@@ -18,8 +18,6 @@
         ".local/state/Heroic"
 
         ".local/share/PrismLauncher/"
-
-        ".var"
 
         "Games"
         ".config/supertuxkart"
@@ -40,26 +38,14 @@
 
       environment.systemPackages = with pkgs; [
         protonup-qt
-        wine
         heroic
         r2modman
         supertuxkart
         prismlauncher
       ];
 
-      imports = [ inputs.nix-flatpak.nixosModules.nix-flatpak ];
-
-      services.flatpak = {
-        enable = true;
-        packages = [
-          "org.vinegarhq.Sober" # Roblox
-        ];
-        remotes = [
-          {
-            name = "flathub";
-            location = "https://flathub.org/repo/flathub.flatpakrepo";
-          }
-        ];
-      };
+      services.flatpak.packages = [
+        "org.vinegarhq.Sober" # Roblox
+      ];
     };
 }

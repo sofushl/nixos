@@ -17,6 +17,7 @@
       lanzaboote
 
       niri
+      imperative
       gaming
       nvidia
 

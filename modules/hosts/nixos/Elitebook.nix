@@ -16,6 +16,7 @@
       lanzaboote
       audio
       niri
+      imperative
       fingerprint
 
       wifi

@@ -15,3 +15,8 @@ networking.firewall.allowedUDPPortRanges = [
   }
 ];
 ```
+
+
+### Imperative apps (`imperative.nix`)
+
+Flatpak, AppImage and Wine, with persistence to survive root wipe.
