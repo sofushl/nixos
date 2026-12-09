@@ -38,12 +38,6 @@
       inputs.pre-commit.inputs.flake-compat.follows = "flake-compat";
     };
 
-    nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-compat.follows = "flake-compat";
-    };
-
     nix-flatpak = {
       url = "github:gmodena/nix-flatpak";
     };
