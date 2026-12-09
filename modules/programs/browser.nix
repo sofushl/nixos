@@ -45,7 +45,7 @@
 
           userContent = ''
             * {
-              border-radius: 0 !important;
+              border-radius: 1px !important;
             }
           '';
 
