@@ -19,8 +19,17 @@
         checkers = 2;
         tpslimit = 10;
         exclude = [
-          "node_modules/*"
-          ".Trash-1000/*"
+          "node_modules/**"
+          ".Trash-1000/**"
+          ".direnv/**"
+          ".venv/**"
+          "venv/**"
+          "__pycache__/**"
+          "target/**"
+          ".~lock.*#"
+          "*.tmp"
+          "*.part"
+          "*~"
         ];
       };
       bisyncCmd = "${rcloneExe} bisync nextcloud: ${userconf.cloud} ${
