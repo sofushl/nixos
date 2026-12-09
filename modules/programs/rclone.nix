@@ -20,7 +20,7 @@
         tpslimit = 10;
         exclude = [
           "node_modules/**"
-          ".Trash-1000/**"
+          ".Trash-*/**"
           ".direnv/**"
           ".venv/**"
           "venv/**"
