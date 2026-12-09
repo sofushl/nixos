@@ -7,6 +7,7 @@
 
     imports = with self.nixosModules; [
       base
+      nix
       environment
       home
       user

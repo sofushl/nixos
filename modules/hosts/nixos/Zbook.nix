@@ -7,6 +7,7 @@
   flake.nixosModules.Zbook = { userconf, ... }: {
     imports = with self.nixosModules; [
       base
+      nix
       environment
       hardware
       home

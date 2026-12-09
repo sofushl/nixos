@@ -37,26 +37,6 @@
       };
       system.stateVersion = userconf.state;
 
-      nix = {
-        settings = {
-          experimental-features = [
-            "nix-command"
-            "flakes"
-          ];
-          sandbox = true;
-          auto-optimise-store = true;
-        };
-        gc = {
-          automatic = true;
-          dates = "weekly";
-          options = "--delete-older-than 7d";
-        };
-        optimise = {
-          automatic = true;
-          dates = [ "weekly" ];
-        };
-      };
-
       services = {
         xserver = {
           xkb = {
