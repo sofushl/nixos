@@ -106,7 +106,6 @@
             npm --prefix ${dir}launcher run app
             sudo chown root ${dir}launcher/node_modules/electron/dist/chrome-sandbox
             sudo chmod 4755 ${dir}launcher/node_modules/electron/dist/chrome-sandbox
-            npm --prefix ${dir}launcher run app
           '';
 
           "pack" = ''
