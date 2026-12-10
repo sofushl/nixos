@@ -78,18 +78,8 @@
               }
               {
                 key = "d";
-                desc = "Dark";
-                cmd = "${lib.getExe pkgs.sunsetr} preset dark";
-              }
-              {
-                key = "f";
-                desc = "Brigth";
-                cmd = "${lib.getExe pkgs.sunsetr} preset bright";
-              }
-              {
-                key = "g";
-                desc = "Default";
-                cmd = "${lib.getExe pkgs.sunsetr} preset default";
+                desc = "Preset";
+                cmd = "${lib.getExe pkgs.sunsetr} preset relaxed";
               }
             ];
           };

@@ -18,8 +18,8 @@
 
         day_gamma = 100;
         day_temp = 5000;
-        night_gamma = 60;
-        night_temp = 2000;
+        night_gamma = 35;
+        night_temp = 2500;
 
         update_interval = "auto";
 
@@ -29,17 +29,11 @@
       };
 
       presets = {
-        dark = {
-          day_temp = 3000;
-          day_gamma = 70;
-          night_temp = 1500;
-          night_gamma = 40;
-        };
-        bright = {
-          day_temp = 6000;
-          day_gamma = 105;
-          night_temp = 4000;
-          night_gamma = 85;
+        relaxed = {
+          day_temp = 3500;
+          day_gamma = 80;
+          night_temp = 3000;
+          night_gamma = 65;
         };
       };
     in
