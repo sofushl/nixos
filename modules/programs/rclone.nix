@@ -13,11 +13,12 @@
     let
       rcloneExe = lib.getExe config.programs.rclone.package;
       bisyncFlags = {
+        verbose = true;
         resilient = true;
         recover = true;
         conflict-resolve = "newer";
-        checkers = 2;
-        tpslimit = 10;
+        checkers = 4;
+        tpslimit = 20;
         exclude = [
           "node_modules/**"
           ".Trash-*/**"
