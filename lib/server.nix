@@ -59,7 +59,6 @@ rec {
       };
       pack = with pkgs; [
         cargo
-        rustc
         stdenv.cc
         pkg-config
         openssl
@@ -68,20 +67,24 @@ rec {
     {
       name = "AbaCordium";
       repo = "https://github.com/AbaCord/AbaCordium.git";
-      build = ''
-        bun ci 
-      '';
-      start = ''
-        bun run start
-      '';
+      build = "bun ci";
+      start = "bun run start";
+      pack = [ pkgs.bun ];
+    }
+    {
+      name = "AbaCorrodium";
+      repo = "https://github.com/AbaCord/AbaCorrodium.git";
+      start = "./target/release/abacorrodium";
+      build = "cargo build --release --locked";
       pack = with pkgs; [
-        bun
+        cargo
+        stdenv.cc
       ];
     }
     {
       name = "LightsUI";
       repo = "https://github.com/sofushl/LightsUI.git";
-      start = "IP=http://192.168.1.100/ ./target/release/LightsUI";
+      start = "./target/release/LightsUI";
       build = ''
         cargo build --release --locked && \
         topcoat asset bundle --release
@@ -91,10 +94,10 @@ rec {
       env = {
         CARGO_HOME = "/var/www/LightsUI/.cargo";
         PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
+        IP = "http://192.168.1.100/";
       };
       pack = with pkgs; [
         cargo
-        rustc
         stdenv.cc
         pkg-config
         openssl
