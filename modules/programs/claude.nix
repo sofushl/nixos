@@ -224,8 +224,8 @@
             - Flag customer-facing code for human review.
 
             ### AI:W - AI edits, user reviews every line
-            - Edit and commit allowed.
-            - The user reviews every change.
+            - Editing project files is allowed.
+            - Commit only when the user asks. The user reviews every change.
             - Never push. Never open PRs. The user pushes and opens PRs.
             - Never run the development workflow end to end. Propose steps for the user to run.
             - Ask the user before each design decision.
@@ -233,8 +233,9 @@
 
             ### AI:X - AI does everything
             - Full autonomy within the rules stated in the project.
-            - Edit and commit allowed.
-            - Never push. Never open PRs. The user pushes and opens PRs.
+            - Editing project files is allowed.
+            - Commit, push and open PRs only when the user asks.
+            - Never commit or push to `main`, unless the user explicitly asks.
             - Flag customer-facing code for human review.
           '';
 
