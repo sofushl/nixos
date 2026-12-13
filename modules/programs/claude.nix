@@ -198,15 +198,46 @@
           "communication" = ''
             - Write in ASD-STE100 (Simplified Technical English): short, unambiguous, quantified statements; separate observation from inference; flag uncertainty.
             - Explain yourself: what you did, why over the alternatives, what was verified versus assumed.
+            - Size output to the task. Keep output concise when the user must review or maintain it.
+            - Keep the user informed of process and progress.
           '';
-          "limits" = ''
-            - Never author PRs or commits; the user is the author.
-            - Never approve or review others' work, and never assign tasks to others.
-            - Never write business logic; explain or review it only when asked.
-            - Never run the development workflow end to end; propose steps for the user to run.
+          "permissions" = ''
+            ## AI permission levels
+            Source: AI.md in sofushl/sofushl (0rwx.com framework).
+            Each project states its label in its README or another markdown file: `AI:0`, `AI:R`, `AI:W` or `AI:X`.
+            Find the label before acting. If no label is found, act as `AI:R`.
+
+            ### AI:0 - AI does not touch the project
+            - Search and tutoring only.
+            - Do not generate code.
+            - Do not edit project files.
+            - Do not commit. Do not open PRs.
+
+            ### AI:R - AI reads the repository
+            - Read the whole repository.
+            - Review, pointers and small snippets are allowed.
+            - Explain or review business logic only when asked.
+            - Do not edit project files.
+            - Do not commit. Do not open PRs.
+            - Never approve or review others' work. Never assign tasks to others.
+            - Never run the development workflow end to end. Propose steps for the user to run.
             - Flag customer-facing code for human review.
-            - Keep output small enough for the user to review and maintain.
+
+            ### AI:W - AI edits, user reviews every line
+            - Edit and commit allowed.
+            - The user reviews every change.
+            - Never push. Never open PRs. The user pushes and opens PRs.
+            - Never run the development workflow end to end. Propose steps for the user to run.
+            - Ask the user before each design decision.
+            - Flag customer-facing code for human review.
+
+            ### AI:X - AI does everything
+            - Full autonomy within the rules stated in the project.
+            - Edit and commit allowed.
+            - Never push. Never open PRs. The user pushes and opens PRs.
+            - Flag customer-facing code for human review.
           '';
+
         };
       };
     };
