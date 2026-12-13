@@ -13,8 +13,6 @@
     # REQUIRES PRESERVATION OF "$HOME/.claude.json" "$HOME/.claude/"
 
     let
-      vscodeLangservers = pkgs.vscode-langservers-extracted;
-
       inherit (import ../../lib/pkgs.nix pkgs) ponytail agentSkills;
 
       statusLine = pkgs.writeShellApplication {
@@ -52,6 +50,7 @@
       programs.claude-code = {
         enable = true;
         package = pkgs.claude-code;
+        mutableSettings = true;
 
         settings = {
           showThinkingSummaries = true;
@@ -187,126 +186,6 @@
         mcpServers.nixos = {
           type = "stdio";
           command = lib.getExe pkgs.mcp-nixos;
-        };
-
-        lspServers = {
-          clangd = {
-            command = lib.getExe' pkgs.clang-tools "clangd";
-            extensionToLanguage = {
-              ".c" = "c";
-              ".h" = "c";
-              ".cpp" = "cpp";
-              ".cc" = "cpp";
-              ".cxx" = "cpp";
-              ".hpp" = "cpp";
-              ".hh" = "cpp";
-            };
-          };
-
-          css = {
-            command = lib.getExe' vscodeLangservers "vscode-css-language-server";
-            args = [ "--stdio" ];
-            extensionToLanguage = {
-              ".css" = "css";
-              ".scss" = "scss";
-              ".less" = "less";
-            };
-          };
-
-          html = {
-            command = lib.getExe' vscodeLangservers "vscode-html-language-server";
-            args = [ "--stdio" ];
-            extensionToLanguage = {
-              ".html" = "html";
-            };
-          };
-
-          json = {
-            command = lib.getExe' vscodeLangservers "vscode-json-language-server";
-            args = [ "--stdio" ];
-            extensionToLanguage = {
-              ".json" = "json";
-              ".jsonc" = "jsonc";
-            };
-          };
-
-          java = {
-            command = lib.getExe pkgs.jdt-language-server;
-            extensionToLanguage = {
-              ".java" = "java";
-            };
-          };
-
-          lua = {
-            command = lib.getExe pkgs.lua-language-server;
-            extensionToLanguage = {
-              ".lua" = "lua";
-            };
-            settings.Lua = {
-              diagnostics.globals = [ "vim" ];
-              workspace.library = [ "${pkgs.neovim-unwrapped}/share/nvim/runtime/lua" ];
-              telemetry.enable = false;
-            };
-          };
-
-          markdown = {
-            command = lib.getExe pkgs.marksman;
-            extensionToLanguage = {
-              ".md" = "markdown";
-            };
-          };
-
-          nix = {
-            command = lib.getExe pkgs.nil;
-            extensionToLanguage = {
-              ".nix" = "nix";
-            };
-          };
-
-          python = {
-            command = lib.getExe' pkgs.pyright "pyright-langserver";
-            args = [ "--stdio" ];
-            extensionToLanguage = {
-              ".py" = "python";
-              ".pyi" = "python";
-            };
-          };
-
-          rust = {
-            command = lib.getExe pkgs.rust-analyzer;
-            extensionToLanguage = {
-              ".rs" = "rust";
-            };
-          };
-
-          typescript = {
-            command = lib.getExe pkgs.typescript-language-server;
-            args = [ "--stdio" ];
-            extensionToLanguage = {
-              ".ts" = "typescript";
-              ".tsx" = "typescriptreact";
-              ".js" = "javascript";
-              ".jsx" = "javascriptreact";
-              ".mjs" = "javascript";
-              ".cjs" = "javascript";
-            };
-          };
-
-          typst = {
-            command = lib.getExe pkgs.tinymist;
-            extensionToLanguage = {
-              ".typ" = "typst";
-            };
-          };
-
-          yaml = {
-            command = lib.getExe pkgs.yaml-language-server;
-            args = [ "--stdio" ];
-            extensionToLanguage = {
-              ".yaml" = "yaml";
-              ".yml" = "yaml";
-            };
-          };
         };
 
         enableMcpIntegration = true;
