@@ -106,19 +106,18 @@
           rustfmt
           ktfmt
           prettierd
+          eslint_d
+          oxfmt
+          oxlint
           black
           isort
           google-java-format
           typstyle
           stylua
-          prettierd
-          eslint_d
-          oxfmt
 
           # LSP
           pyright
           lua-language-server
-          oxlint
           nil
           jdt-language-server
           ty
