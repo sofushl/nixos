@@ -24,7 +24,7 @@
         package = pkgs.${userconf.browser};
 
         settings = {
-          "librewolf.webgl.promt" = false;
+          "librewolf.webgl.prompt" = false;
           "identity.fxaccounts.enabled" = true;
           "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
           "browser.policies.runOncePerModification.setDefaultSearchEngine" = "DuckDuckGo";
@@ -34,7 +34,7 @@
           "privacy.fingerprintingProtection.pbmode" = true;
           "privacy.fingerprintingProtection.overrides" = "+AllTargets,-CSSPrefersColorScheme";
           "layout.css.prefers-color-scheme.content-override" = 0;
-          "media.peerconnection.ice.default_address_only" = true;
+          "media.peerconnection.ice.default_address_only" = false;
           "browser.compactmode.show" = true;
           "browser.uidensity" = 1;
           "widget.use-xdg-desktop-portal.file-picker" = 1;
