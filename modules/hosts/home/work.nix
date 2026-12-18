@@ -38,12 +38,15 @@
         opencode
         bitwarden
         onedrive
-
+        vesktop
+        element
       ];
 
       programs.hyprlock.package = lib.mkForce null;
       services.hypridle.settings.general.lock_cmd = lib.mkForce "pidof hyprlock || /usr/bin/hyprlock";
-      wayland.windowManager.niri.settings.spawn-at-startup = lib.mkForce [ (lib.getExe pkgs.teams-for-linux) ];
+      wayland.windowManager.niri.settings.spawn-at-startup = lib.mkForce [
+        (lib.getExe pkgs.teams-for-linux)
+      ];
       wayland.windowManager.niri.settings._children = lib.mkForce [
         {
           output = {

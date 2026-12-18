@@ -49,7 +49,7 @@
               {
                 key = "d";
                 desc = "Vesktop";
-                cmd = lib.getExe pkgs.vesktop;
+                cmd = "vesktop";
               }
               {
                 key = "f";

@@ -97,7 +97,7 @@
           PartOf = [ "graphical-session.target" ];
           After = [ "graphical-session.target" ];
         };
-        Service.ExecStart = "${lib.getExe pkgs.vesktop} --start-minimized --password-store=gnome-libsecret";
+        Service.ExecStart = "vesktop --start-minimized --password-store=gnome-libsecret";
         Install.WantedBy = [ "graphical-session.target" ];
       };
     };
