@@ -18,6 +18,7 @@
         vlc
         loupe
         teams-for-linux
+        xvfb
       ];
 
       imports = with self.homeModules; [
@@ -40,6 +41,7 @@
         onedrive
         vesktop
         element
+        bun
       ];
 
       programs.hyprlock.package = lib.mkForce null;
@@ -107,16 +109,18 @@
         in
         {
           "launch" = ''
-            npm --prefix ${dir}launcher run app
             sudo chown root ${dir}launcher/node_modules/electron/dist/chrome-sandbox
             sudo chmod 4755 ${dir}launcher/node_modules/electron/dist/chrome-sandbox
-          '';
+            npm --prefix ${dir}launcher run app'';
 
           "pack" = ''
             tarball=$(cd ${dir}shared && npm pack --pack-destination ${dir}shared --ignore-scripts | grep -E '\.tgz$')
             npm i --save-dev "${dir}shared/$tarball"
-            npm run build:dev
-          '';
+            npm run build:dev'';
+
+          "e2e" = ''
+            env -u DISPLAY -u WAYLAND_DISPLAY -u LD_LIBRARY_PATH -u XDG_SESSION_TYPE -u NIXOS_OZONE_WL \
+            xvfb-run --auto-servernum npm --prefix ${dir}launcher run test-e2e -- --workers=1'';
         };
     };
 }
