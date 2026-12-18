@@ -14,5 +14,11 @@
         enable = true;
         pkiBundle = "/var/lib/sbctl";
       };
+
+      security = {
+        tpm2.enable = true;
+        protectKernelImage = true;
+        lsm = [ "integrity" ];
+      };
     };
 }

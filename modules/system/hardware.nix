@@ -23,27 +23,34 @@
           efi.canTouchEfiVariables = true;
         };
 
+        kernelPackages = pkgs.linuxPackages_latest;
+
         kernelModules = [ "kvm-intel" ];
 
-        initrd.availableKernelModules = [
-          "vmd"
-          "xhci_pci"
-          "ehci_pci"
-          "ahci"
-          "nvme"
-          "usb_storage"
-          "sd_mod"
-          "usbhid"
-          "rtsx_pci_sdmmc"
-          "thunderbolt"
-        ];
-
-        initrd.kernelModules = [ ];
-        extraModulePackages = [ ];
         kernelParams = [
           "intel_pstate=active"
           "consoleblank=60"
+          "intel_iommu=on"
+          "iommu=pt"
         ];
+
+        initrd = {
+          enable = true;
+          systemd.fido2.enable = true;
+          availableKernelModules = [
+            "vmd"
+            "xhci_pci"
+            "ehci_pci"
+            "ahci"
+            "nvme"
+            "usb_storage"
+            "sd_mod"
+            "usbhid"
+            "rtsx_pci_sdmmc"
+            "thunderbolt"
+          ];
+        };
+
       };
 
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

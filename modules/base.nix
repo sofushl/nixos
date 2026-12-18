@@ -1,29 +1,22 @@
 # Copyright (C) 2026 Sofus Højberg Lind
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# REQUIRES HOME AND NIXOS IMPORT "base"
 {
   flake.nixosModules.base =
-
     {
       pkgs,
-      config,
       userconf,
       lib,
       ...
     }:
 
+    # REQUIRES HOME AND NIXOS IMPORT "base"
+
     {
-      # Set locales to Norwegian, but with English language
       time.timeZone = "Europe/Oslo";
       i18n.defaultLocale = "nb_NO.UTF-8";
       i18n.extraLocaleSettings.LANG = "en_GB.UTF-8";
       console.useXkbConfig = true;
-
-      users.users.root.hashedPasswordFile = "/var/lib/secrets/${userconf.username}.hash";
-      security.sudo.wheelNeedsPassword = true;
-
-      boot.kernelPackages = pkgs.linuxPackages_latest;
 
       networking = {
         hostName = userconf.host;
@@ -35,7 +28,11 @@
           logRefusedPackets = false;
         };
       };
+
       system.stateVersion = userconf.state;
+
+      users.users.root.hashedPasswordFile = "/var/lib/secrets/${userconf.username}.hash";
+      security.sudo.wheelNeedsPassword = true;
 
       services = {
         xserver = {
