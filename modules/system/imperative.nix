@@ -1,7 +1,6 @@
 # Copyright (C) 2026 Sofus Højberg Lind
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-{ inputs, ... }:
 {
   flake.nixosModules.imperative =
     {
@@ -11,16 +10,9 @@
     }:
 
     {
-      imports = [ inputs.nix-flatpak.nixosModules.nix-flatpak ];
-
       services.flatpak = {
         enable = true;
-        remotes = [
-          {
-            name = "flathub";
-            location = "https://flathub.org/repo/flathub.flatpakrepo";
-          }
-        ];
+        package = pkgs.flatpak;
       };
 
       programs.appimage = {

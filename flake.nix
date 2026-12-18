@@ -38,10 +38,6 @@
       inputs.pre-commit.inputs.flake-compat.follows = "flake-compat";
     };
 
-    nix-flatpak = {
-      url = "github:gmodena/nix-flatpak";
-    };
-
     nix-minecraft = {
       url = "github:Infinidoge/nix-minecraft";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -43,9 +43,5 @@
         supertuxkart
         prismlauncher
       ];
-
-      services.flatpak.packages = [
-        "org.vinegarhq.Sober" # Roblox
-      ];
     };
 }
