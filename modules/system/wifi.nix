@@ -8,7 +8,10 @@
       programs.captive-browser = {
         enable = true;
         interface = userconf.wifiboard;
+        package = pkgs.captive-browser;
       };
+
+      environment.systemPackages = [ pkgs.chromium ];
 
       users.users.${userconf.username}.extraGroups = [ "networkmanager" ];
 

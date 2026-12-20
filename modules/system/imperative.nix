@@ -31,6 +31,9 @@
           ".local/share/flatpak"
           ".var"
 
+          ".local/bin"
+          ".local/opt"
+
           ".local/share/appimages"
           ".local/share/applications"
           ".local/share/icons"
