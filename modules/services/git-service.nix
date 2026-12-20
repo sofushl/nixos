@@ -66,6 +66,8 @@
     {
       environment.systemPackages = pack;
 
+      programs.nix-ld.enable = true;
+
       users.users = lib.listToAttrs (
         map (service: {
           name = (user service);
