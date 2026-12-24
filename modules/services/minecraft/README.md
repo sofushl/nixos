@@ -14,10 +14,10 @@ mc-router listens on public port 25565 and reads the hostname from the client ha
 
 - `mc.<topDom>` goes to `cobbleverse` (`127.0.0.1:25566`).
 - Any other hostname or the raw IP goes to `comp` (`127.0.0.1:25567`).
-- Ports are in `minecraft.ports` in [`lib/server.nix`](../../../lib/server.nix). Servers bind to `127.0.0.1`, so only 25565 is open in the firewall.
+- Ports are in `ports` in [`lib/minecraft.nix`](../../../lib/minecraft.nix). Servers bind to `127.0.0.1`, so only 25565 is open in the firewall.
 - `mc.<topDom>` also serves the BlueMap site over HTTPS (port 443). One DNS record covers both.
 - mc-router is built from source in [`lib/pkgs.nix`](../../../lib/pkgs.nix) because nixpkgs has no package. v1.57.2 is the newest release that builds with nixpkgs' Go (1.27.4).
-- Add a server: write a module like `comp.nix`, import it in `minecraft.nix`, give it a port in `minecraft.ports`, and add a `-mapping` line for its hostname in `minecraft.nix`.
+- Add a server: write a module like `comp.nix`, import it in `minecraft.nix`, give it a port in `ports` in `lib/minecraft.nix`, and add a `-mapping` line for its hostname in `minecraft.nix`.
 
 Start and console, per server (`comp` or `cobbleverse`):
 
@@ -25,6 +25,16 @@ Start and console, per server (`comp` or `cobbleverse`):
 systemctl start minecraft-server-<name>
 tmux -S /run/minecraft/<name>.sock attach
 ```
+
+## JVM flags
+
+`jvmOpts { heapGB; kind; }` in [`lib/minecraft.nix`](../../../lib/minecraft.nix) builds the flag string. `kind` is `"plugin"` or `"modded"`.
+
+- Base: [Aikar's flags](https://docs.papermc.io/paper/aikars-flags) with G1GC, and `-Xms` equal to `-Xmx`.
+- `heapGB > 12` switches five flags to the large-heap values (`G1NewSizePercent`, `G1MaxNewSizePercent`, `G1HeapRegionSize`, `G1ReservePercent`, `InitiatingHeapOccupancyPercent`). A heap of exactly 12 GB uses the small set.
+- `"modded"` adds `ReservedCodeCacheSize=400M`, `-DontCompileHugeMethods` and `AllocatePrefetchStyle=3`, from [brucethemoose's benchmarks](https://github.com/brucethemoose/Minecraft-Performance-Flags-Benchmarks).
+- Java differs per server: `comp` runs OpenJDK 25 and `cobbleverse` runs OpenJDK 21. Every flag was tested on both. Do not add `UseCompactObjectHeaders` (Java 25 only) or `NmethodSweepActivity` (no effect since Java 20).
+- ZGC is not used. Sources disagree and only claim a gain from 16 GB or 32 GB heaps. Try it with `spark` first.
 
 ## comp and BlueMap
 

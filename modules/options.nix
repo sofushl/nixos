@@ -1,10 +1,7 @@
 # Copyright (C) 2026 Sofus Højberg Lind
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-{
-  lib,
-  ...
-}:
+{ lib, ... }:
 {
   options.flake.homeModules = lib.mkOption {
     type = lib.types.lazyAttrsOf lib.types.unspecified;

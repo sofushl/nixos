@@ -11,6 +11,7 @@
     }:
     let
       serverName = "cobbleverse";
+      mc = import ../../../lib/minecraft.nix { inherit pkgs; };
 
       mrpack = pkgs.fetchurl {
         name = "COBBLEVERSE-1.8.1.mrpack";
@@ -72,11 +73,14 @@
         enable = true;
         autoStart = true;
         package = pkgs.fabricServers.fabric-1_21_1;
-        jvmOpts = userconf.minecraft.jvmOpts8;
+        jvmOpts = mc.jvmOpts {
+          heapGB = 8;
+          kind = "modded";
+        };
 
         serverProperties = {
           server-ip = "127.0.0.1";
-          server-port = userconf.minecraft.ports.${serverName};
+          server-port = mc.ports.${serverName};
 
           difficulty = 2;
           gamemode = 0;
@@ -107,7 +111,6 @@
         };
       };
 
-      systemd.services."minecraft-server-${serverName}".serviceConfig =
-        userconf.minecraft.prioServiceConfig;
+      systemd.services."minecraft-server-${serverName}".serviceConfig = userconf.prioServiceConfig;
     };
 }

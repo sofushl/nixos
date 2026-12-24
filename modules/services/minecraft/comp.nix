@@ -11,6 +11,7 @@
     }:
     let
       serverName = "comp";
+      mc = import ../../../lib/minecraft.nix { inherit pkgs; };
 
       inherit (import ../../../lib/pkgs.nix pkgs) achievementcomp bluemapPlugin;
 
@@ -50,11 +51,14 @@
         enable = true;
         autoStart = false;
         package = pkgs.purpur-server;
-        jvmOpts = userconf.minecraft.jvmOpts12;
+        jvmOpts = mc.jvmOpts {
+          heapGB = 8;
+          kind = "plugin";
+        };
 
         serverProperties = {
           server-ip = "127.0.0.1";
-          server-port = userconf.minecraft.ports.${serverName};
+          server-port = mc.ports.${serverName};
 
           level-seed = 7702654185421006115;
           difficulty = 3;
@@ -88,7 +92,6 @@
         locations."/".proxyPass = "http://127.0.0.1:8100";
       };
 
-      systemd.services."minecraft-server-${serverName}".serviceConfig =
-        userconf.minecraft.prioServiceConfig;
+      systemd.services."minecraft-server-${serverName}".serviceConfig = userconf.prioServiceConfig;
     };
 }

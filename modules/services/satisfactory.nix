@@ -108,7 +108,7 @@
           TimeoutStartSec = "30min";
           Nice = "-5";
         }
-        // userconf.minecraft.prioServiceConfig;
+        // userconf.prioServiceConfig;
 
         environment = {
           LD_LIBRARY_PATH = lib.concatStringsSep ":" [

@@ -10,7 +10,7 @@
     { pkgs, userconf, ... }:
     let
       inherit (import ../../../lib/pkgs.nix pkgs) mcRouter;
-      inherit (userconf.minecraft) routerPort ports;
+      inherit (import ../../../lib/minecraft.nix { inherit pkgs; }) routerPort ports;
       backend = port: "127.0.0.1:${toString port}";
     in
     {
