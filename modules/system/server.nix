@@ -70,19 +70,9 @@
 
         networks."20-eth" = {
           matchConfig.Name = "eth";
-
-          address = [
-            "192.168.1.10/24"
-          ];
-
+          address = [ "192.168.1.10/24" ];
           dns = [ "192.168.1.1" ];
           gateway = [ "192.168.1.1" ];
-
-          networkConfig = {
-            Gateway = "192.168.1.1";
-            DNS = "192.168.1.1";
-          };
-
         };
       };
 
