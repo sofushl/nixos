@@ -20,8 +20,7 @@
         database.createLocally = true;
         package = pkgs.nextcloud35;
         caching.redis = true;
-        appstoreEnable = true;
-        autoUpdateApps.enable = true;
+        appstoreEnable = false;
 
         config = {
           dbtype = "pgsql";
@@ -44,6 +43,7 @@
           output_buffering = "0";
           short_open_tag = "Off";
           allow_url_include = "Off";
+          "session.upload_progress.enabled" = "0";
           "pcre.jit" = "0";
           "opcache.jit" = "disable";
           "opcache.jit_buffer_size" = "0";
