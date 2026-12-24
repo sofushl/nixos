@@ -33,8 +33,8 @@ tmux -S /run/minecraft/<name>.sock attach
 - Base: [Aikar's flags](https://docs.papermc.io/paper/aikars-flags) with G1GC, and `-Xms` equal to `-Xmx`.
 - `heapGB > 12` switches five flags to the large-heap values (`G1NewSizePercent`, `G1MaxNewSizePercent`, `G1HeapRegionSize`, `G1ReservePercent`, `InitiatingHeapOccupancyPercent`). A heap of exactly 12 GB uses the small set.
 - `"modded"` adds `ReservedCodeCacheSize=400M`, `-DontCompileHugeMethods` and `AllocatePrefetchStyle=3`, from [brucethemoose's benchmarks](https://github.com/brucethemoose/Minecraft-Performance-Flags-Benchmarks).
-- Java differs per server: `comp` runs OpenJDK 25 and `cobbleverse` runs OpenJDK 21. Every flag was tested on both. Do not add `UseCompactObjectHeaders` (Java 25 only) or `NmethodSweepActivity` (no effect since Java 20).
-- ZGC is not used. Sources disagree and only claim a gain from 16 GB or 32 GB heaps. Try it with `spark` first.
+- Each server package brings its own Java, so the servers can run different versions. A flag that one JVM does not know stops it from starting. Before adding a flag, run `java -XX:+UnlockExperimentalVMOptions <flag> -version` with every server's Java. Look at the package's `bin/minecraft-server` script to find that Java.
+- The function uses only G1GC. To try another collector, measure it with `spark` on the real server first.
 
 ## comp and BlueMap
 
