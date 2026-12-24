@@ -37,7 +37,7 @@ rec {
         gh
         jq
       ];
-      envFile = "/var/lib/secrets/portfolio.env";
+      buildEnv = "/var/lib/secrets/portfolio.env";
       locations = {
         "/" = {
           tryFiles = "$uri $uri/ /index.html";

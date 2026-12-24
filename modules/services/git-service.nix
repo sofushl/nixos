@@ -21,7 +21,7 @@
         port = null;
         build = "";
         start = null;
-        envFile = null;
+        buildEnv = null;
         env = { };
         pack = [ ];
         locations = { };
@@ -147,6 +147,7 @@
               Nice = 19;
               IOSchedulingClass = "idle";
               CPUQuota = "200%";
+              EnvironmentFile = service.buildEnv;
             };
           };
         }) gitServices
@@ -169,7 +170,6 @@
               Type = "simple";
               Restart = "always";
               RestartSec = 5;
-              EnvironmentFile = service.envFile;
             };
             wantedBy = [ "multi-user.target" ];
           };
