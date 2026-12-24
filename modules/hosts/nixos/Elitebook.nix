@@ -34,6 +34,8 @@
       node
     ];
 
+    environment.systemPackages = [ pkgs.prismlauncher ];
+
     preservation.preserveAt."/persistent" = {
       users.${userconf.username} = {
         directories = [
@@ -48,6 +50,8 @@
 
           ".config/VSCodium"
           ".vscode-oss-shared"
+
+          ".local/share/PrismLauncher/"
 
           ".claude"
 
