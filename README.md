@@ -9,25 +9,30 @@ Dendritic flake-parts + import tree based config. Merged history with my old con
 
 [base.nix](./modules/base.nix) is universal configuration across all hosts, sets up essential and QoL system configuration such as enabling nvim, git and ssh.
 
-[environment.nix](./modules/environment.nix) installs universally used terminal applications and other system packages, as well as declaring useful shell aliases. 
+[environment.nix](./modules/environment.nix) installs universally used terminal applications and other system packages, as well as declaring useful shell aliases.
 
-[options.nix](./modules/options.nix) enables the config to include multiple homeModules. 
+[options.nix](./modules/options.nix) enables the config to include multiple homeModules.
 
 [user.nix](./modules/user.nix) sets up userspace and home-manager for one user selected in the active host module. (Also essential and universal across all hosts)
 
 #### [develop](./modules/develop/README.md)
+
 Declaration of dependencies, tools installation and development libraries.
 
 #### [hosts](./modules/hosts/README.md)
+
 Host machine and home manager configurations, including special configs and presets for desktop setups.
 
 #### [programs](./modules/programs/README.md)
+
 Home manager based program configuration.
 
 #### [services](./modules/services/README.md)
+
 Services and programs configured with nixosModules for various purposes.
 
 #### [system](./modules/system/README.md)
+
 Essential configuration of system, session and environment.
 
 ### Configuration
@@ -40,13 +45,13 @@ Boilerplate for nixosModules and/or homeModules:
 
 { self, inputs, ... }:
 {
-  flake.nixosModules.MODULENAME = 
+  flake.nixosModules.MODULENAME =
     {userconf, pkgs, ...}:
     {
       # NixOS config here
     };
-  
-  flake.homeModules.HOMEMODULE = 
+
+  flake.homeModules.HOMEMODULE =
     {userconf, pkgs, ...}:
     {
       # Home Manager config here
@@ -65,16 +70,16 @@ All build-time imported packages also reside in `./lib`, see [`pkgs.nix`](./lib/
 ### Out of store secrets
 
 Secrets that must not enter the nix store live root owned in
-```/var/lib/secrets/``` (preserved through ```/persistent/var/lib```):
+`/var/lib/secrets/` (preserved through `/persistent/var/lib`):
 
-| File | Command | Used by |
-| --- | --- | --- |
-| ```{username}.hash``` | ```mkpin``` | [ ```users.users.*.hashedPasswordFile```](./modules/user.nix) |
-| ```root.hash``` | ```mkpin``` | [ ```users.users.root.hashedPasswordFile```](./modules/base.nix) |
-| ```dns-urls``` | (manual) | the [```dns-updater```](./modules/services/dns-updater.nix) nixosModule, one update URL per line |
-| ```eduroam.env``` | ```mkedupass``` | the [```eduroam```](./modules/services/eduroam.nix) nixosModule |
+| File              | Command     | Used by                                                                                      |
+| ----------------- | ----------- | -------------------------------------------------------------------------------------------- |
+| `{username}.hash` | `mkpin`     | [ `users.users.*.hashedPasswordFile`](./modules/user.nix)                                    |
+| `root.hash`       | `mkpin`     | [ `users.users.root.hashedPasswordFile`](./modules/base.nix)                                 |
+| `dns-urls`        | (manual)    | the [`dns-updater`](./modules/services/dns-updater.nix) nixosModule, one update URL per line |
+| `eduroam.env`     | `mkedupass` | the [`eduroam`](./modules/services/eduroam.nix) nixosModule                                  |
 
-```eduroam.env``` holds ```EDUROAM_PASSWORD=...``` and is substituted into
+`eduroam.env` holds `EDUROAM_PASSWORD=...` and is substituted into
 The hashfiles and initialPassword is set as "changeme" when using init configuration for installation.
 
 ## Dotfiles
@@ -85,7 +90,7 @@ Neovim configuration which uses home-manager module for plugin management, and a
 
 [lsp](./dotfiles/lsp/) Lsp configs for all languages I use.
 
-[plugin](./dotfiles/plugin/) Various plugin configs. 
+[plugin](./dotfiles/plugin/) Various plugin configs.
 
 ## Disko installation
 
@@ -111,7 +116,7 @@ sudo mv ./hardware-tmp/hardware-configuration.nix ./hardware.nix
 
 # Lastly make the pinhash
 
-mkpasswd -m yescrypt | sudo tee /var/lib/secrets/${userconf.username}.hash 
+mkpasswd -m yescrypt | sudo tee /var/lib/secrets/${userconf.username}.hash
 
 # You will have to remake the pin when in the system
 
@@ -125,10 +130,10 @@ sudo nix --extra-experimental-features "nix-command flakes" \
 
 # After rebooting:
 
-mkpasswd -m yescrypt | sudo tee /var/lib/secrets/${userconf.username}.hash 
+mkpasswd -m yescrypt | sudo tee /var/lib/secrets/${userconf.username}.hash
 
 ssh-keygen
-cat .ssh/id_ed25519.pub 
+cat .ssh/id_ed25519.pub
 
 # Add to github and clone the repo
 
@@ -151,7 +156,7 @@ sudo chmod 644 /usr/share/keyrings/wezterm-fury.gpg
 # Niri
 sudo add-apt-repository ppa:avengemedia/danklinux
 
-sudo apt update && sudo apt upgrade 
+sudo apt update && sudo apt upgrade
 sudo apt install wezterm-nightly niri
 
 # Nix
@@ -181,7 +186,6 @@ home-switch
 ## Dual boot installation (Likely outdated)
 
 Using a simple nixos configuration you can make a ultra bare bones nix config with the sole purpose of rebuilding into a different system. This is an old and weird way to go about doing things in nix, which is why I moved it into the bottom of my README file. This example of shell commands is intended for when you have windows installed (without recovery partition) and already have established an xfs linux partition on the 4th partition. The example is quite niche but I'm replacing it with disko anyway...
-
 
 ### `Shell commands (example)`
 
