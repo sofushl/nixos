@@ -65,12 +65,6 @@ in
       home = "niriMin";
     };
 
-    WSL = {
-      host = "WSL";
-      wifiboard = "eth0";
-      key = "";
-    };
-
     init = {
       host = "init";
     };
