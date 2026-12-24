@@ -38,6 +38,7 @@
       ];
 
       user = service: "app-${lib.toLower service.name}";
+      dir = service: "/var/www/${service.name}";
       hardening = service: {
         User = (user service);
         Group = (user service);
@@ -126,44 +127,26 @@
             after = [ "network-online.target" ];
             wants = [ "network-online.target" ];
             script = ''
-              if [ ! -d /var/www/${service.name}/.git ]; then
-                git clone ${service.repo} /var/www/${service.name}
+              [ -d ${dir service}/.git ] || git clone ${service.repo} ${dir service}
+              cd ${dir service}
 
-                cd /var/www/${service.name}
-                ${service.build}
-                ${if (service.start == null) then "" else "systemctl restart app-${service.name}.service"}
-              else
-                remote=$(git -C /var/www/${service.name} ls-remote origin HEAD | cut -f1)
-                if [ "$remote" = "$(cat /var/www/${service.name}/.deployed-commit 2>/dev/null || true)" ]; then
-                  exit 0
-                fi
+              git fetch origin
+              git reset --hard origin/HEAD
 
-                before=$(git -C /var/www/${service.name} rev-parse HEAD)
-                echo "before: $before"
-                git -C /var/www/${service.name} fetch origin
-                git -C /var/www/${service.name} reset --hard origin/HEAD
-                git -C /var/www/${service.name} checkout main
-
-                cd /var/www/${service.name}
-
-                after=$(git rev-parse HEAD)
-                echo "after:  $after"
-                deployed=$(cat .deployed-commit 2>/dev/null || true)
-
-                if [ "$deployed" != "$after" ]; then
-                  ${service.build}
-                  ${if (service.start == null) then "" else "systemctl restart app-${service.name}.service"}
-                  
-                  printf '%s\n' "$after" > .deployed-commit
-                fi
+              after=$(git rev-parse HEAD)
+              if [ "$after" = "$(cat .deployed-commit 2>/dev/null || true)" ]; then
+                exit 0
               fi
+
+              ${service.build}
+              ${lib.optionalString (service.start != null) "systemctl restart app-${service.name}.service"}
+              printf '%s\n' "$after" > .deployed-commit
             '';
             serviceConfig = hardening service // {
               Type = "oneshot";
               Nice = 19;
               IOSchedulingClass = "idle";
               CPUQuota = "200%";
-              EnvironmentFile = lib.mkIf (service ? envFile) service.envFile;
             };
           };
         }) gitServices
@@ -186,7 +169,7 @@
               Type = "simple";
               Restart = "always";
               RestartSec = 5;
-              EnvironmentFile = lib.mkIf (service ? envFile) service.envFile;
+              EnvironmentFile = service.envFile;
             };
             wantedBy = [ "multi-user.target" ];
           };
