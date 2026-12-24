@@ -6,6 +6,7 @@
     {
       userconf,
       pkgs,
+      lib,
       ...
     }:
 
@@ -18,6 +19,9 @@
         https = true;
         database.createLocally = true;
         package = pkgs.nextcloud35;
+        caching.redis = true;
+        appstoreEnable = true;
+        autoUpdateApps.enable = true;
 
         config = {
           dbtype = "pgsql";
@@ -28,7 +32,6 @@
         settings = {
           maintenance_window_start = 2;
           default_phone_region = "NO";
-          integrity.check.disabled = false;
           log_type = "file";
           overwriteprotocol = "https";
         };
@@ -38,24 +41,29 @@
           display_errors = "stderr";
           error_reporting = "E_ALL & ~E_DEPRECATED & ~E_STRICT";
           expose_php = "Off";
-          "opcache.fast_shutdown" = "1";
+          output_buffering = "0";
+          short_open_tag = "Off";
+          allow_url_include = "Off";
+          "pcre.jit" = "0";
+          "opcache.jit" = "disable";
+          "opcache.jit_buffer_size" = "0";
           "opcache.interned_strings_buffer" = "16";
           "opcache.max_accelerated_files" = "10000";
           "opcache.memory_consumption" = "128";
           "opcache.revalidate_freq" = "1";
-          output_buffering = "0";
-          short_open_tag = "Off";
+          disable_functions = lib.concatStringsSep "," [
+            "dl"
+            "pcntl_exec"
+            "passthru"
+            "popen"
+            "shell_exec"
+            "system"
+          ];
         };
-
-        appstoreEnable = true;
-        autoUpdateApps.enable = true;
-
-        caching.redis = true;
 
         poolSettings = {
           pm = "dynamic";
           "pm.max_requests" = "500";
-          "pm.status_path" = "/status";
           "pm.max_children" = "3";
           "pm.start_servers" = "1";
           "pm.min_spare_servers" = "1";
@@ -63,20 +71,47 @@
         };
       };
 
-      systemd.services.phpfpm-nextcloud.serviceConfig = {
-        Nice = 10;
-        CPUQuota = "300%";
-      };
-      systemd.services.postgresql.serviceConfig = {
-        Nice = 10;
-        CPUQuota = "200%";
+      systemd.services = {
+        phpfpm-nextcloud.serviceConfig = {
+          Nice = 10;
+          CPUQuota = "300%";
+          MemoryDenyWriteExecute = lib.mkForce true;
+        };
+        postgresql.serviceConfig = {
+          Nice = 10;
+          CPUQuota = "200%";
+        };
       };
 
-      services.nginx.virtualHosts = {
-        ${userconf.cloudDom} = {
+      services.postgresql = {
+        enable = true;
+        ensureDatabases = [ "nextcloud" ];
+        ensureUsers = [
+          {
+            name = "nextcloud";
+            ensureDBOwnership = true;
+          }
+        ];
+        settings = {
+          autovacuum_vacuum_scale_factor = 0.05;
+          autovacuum_analyze_scale_factor = 0.02;
+        };
+      };
+
+      services.nginx = {
+        appendHttpConfig = ''
+          map "$request_method:$uri" $nextcloud_login_key {
+            default "";
+            "~^POST:/(index\.php/)?login(/|$)" $binary_remote_addr;
+          }
+          limit_req_zone $nextcloud_login_key zone=nextcloud_login:10m rate=10r/m;
+        '';
+        virtualHosts.${userconf.cloudDom} = {
           forceSSL = true;
           enableACME = true;
           extraConfig = ''
+            limit_req zone=nextcloud_login burst=5 nodelay;
+            limit_req_status 429;
             add_header X-Content-Type-Options nosniff;
             add_header X-Robots-Tag "noindex, nofollow";
             add_header X-Permitted-Cross-Domain-Policies none;
@@ -90,15 +125,19 @@
         };
       };
 
-      services.postgresql = {
-        enable = true;
-        ensureDatabases = [ "nextcloud" ];
-        ensureUsers = [
-          {
-            name = "nextcloud";
-            ensureDBOwnership = true;
-          }
-        ];
+      environment.etc."fail2ban/filter.d/nextcloud.conf".text = ''
+        [Definition]
+        failregex = ^\{.*"remoteAddr":"<ADDR>".*"message":"Login failed:.*$
+                    ^\{.*"remoteAddr":"<ADDR>".*"message":"Trusted domain error\..*$
+        ignoreregex =
+      '';
+      services.fail2ban.jails.nextcloud.settings = {
+        enabled = true;
+        filter = "nextcloud";
+        logpath = "/var/lib/nextcloud/data/nextcloud.log";
+        maxretry = 5;
+        findtime = "10m";
+        bantime = "1h";
       };
     };
 }
