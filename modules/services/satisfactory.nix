@@ -108,7 +108,10 @@
           TimeoutStartSec = "30min";
           Nice = "-5";
         }
-        // userconf.prioServiceConfig;
+        // userconf.prioServiceConfig {
+          memoryHighGB = 16;
+          memoryMaxGB = 18;
+        };
 
         environment = {
           LD_LIBRARY_PATH = lib.concatStringsSep ":" [

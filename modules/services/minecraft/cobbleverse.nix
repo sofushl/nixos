@@ -111,6 +111,9 @@
         };
       };
 
-      systemd.services."minecraft-server-${serverName}".serviceConfig = userconf.prioServiceConfig;
+      systemd.services."minecraft-server-${serverName}".serviceConfig = userconf.prioServiceConfig {
+        memoryHighGB = 10;
+        memoryMaxGB = 15;
+      };
     };
 }

@@ -117,9 +117,17 @@ rec {
     }
   ];
 
-  prioServiceConfig = {
-    CPUWeight = 500;
-    IOWeight = 500;
-    OOMScoreAdjust = 100;
-  };
+  prioServiceConfig =
+    {
+      memoryHighGB,
+      memoryMaxGB,
+    }:
+    {
+      CPUWeight = 500;
+      IOWeight = 500;
+      OOMScoreAdjust = 100;
+      MemoryHigh = "${toString memoryHighGB}G";
+      MemoryMax = "${toString memoryMaxGB}G";
+      MemorySwapMax = 0;
+    };
 }

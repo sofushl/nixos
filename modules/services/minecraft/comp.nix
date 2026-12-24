@@ -92,6 +92,9 @@
         locations."/".proxyPass = "http://127.0.0.1:8100";
       };
 
-      systemd.services."minecraft-server-${serverName}".serviceConfig = userconf.prioServiceConfig;
+      systemd.services."minecraft-server-${serverName}".serviceConfig = userconf.prioServiceConfig {
+        memoryHighGB = 10;
+        memoryMaxGB = 15;
+      };
     };
 }
