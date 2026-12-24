@@ -27,6 +27,21 @@ pkgs: {
     hash = "sha256-e/R1k2wmEH1HbGMVHHbVtJ6GXuvq2hLJ59khVd6He58=";
   };
 
+  mcRouter = pkgs.buildGoModule {
+    pname = "mc-router";
+    version = "1.57.2";
+    src = pkgs.fetchFromGitHub {
+      owner = "itzg";
+      repo = "mc-router";
+      rev = "v1.57.2";
+      hash = "sha256-WNFllhfkCyCDB+3GMI97AIzEip3kBsPDfst5tRH7wPI=";
+    };
+    subPackages = [ "cmd/mc-router" ];
+    vendorHash = "sha256-idODzimIcU9wI1pVoVRBvOimjRQ/P9qc1nQyX0KwGJA=";
+    doCheck = false;
+    meta.mainProgram = "mc-router";
+  };
+
   # neovim
   mcfunction-grammar = pkgs.tree-sitter.buildGrammar {
     language = "mcfunction";

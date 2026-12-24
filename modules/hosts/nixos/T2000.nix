@@ -26,7 +26,7 @@
       nextcloudServer
       dnsUpdater
       gitService
-      minecraftServer
+      minecraft
       satisfactoryServer
       tmux
     ];
