@@ -35,9 +35,8 @@
         };
 
         certs = {
-          "${userconf.topDom}" = {
+          "${userconf.homeDom}" = {
             group = config.services.nginx.group;
-
             extraDomainNames = userconf.domains;
           };
         };
@@ -55,7 +54,7 @@
           default = true;
           serverName = "_";
           addSSL = true;
-          useACMEHost = userconf.topDom;
+          useACMEHost = userconf.homeDom;
           locations."/".return = "444";
         };
       };

@@ -29,7 +29,7 @@
 
       services.nginx.virtualHosts.${userconf.aiDom} = {
         forceSSL = true;
-        enableACME = true;
+        useACMEHost = userconf.homeDom;
         locations."/" = {
           proxyPass = "http://127.0.0.1:20128";
           proxyWebsockets = true;

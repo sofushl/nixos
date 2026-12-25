@@ -1,24 +1,27 @@
 { pkgs, ... }:
 
 rec {
-  topDom = "sofus.privatedns.org";
-  cloudDom = "cloud.${topDom}";
-  aiDom = "ai.${topDom}";
-  mcDom = "mc.${topDom}";
-  rgbDom = "rgb.${topDom}";
-  sfDom = "sf.${topDom}";
-  vaultDom = "vault.${topDom}";
-  itpDom = "itp.${topDom}";
+  topDom = "privatedns.org";
+
+  homeDom = "sofus.${topDom}";
+  cloudDom = "cloud.${homeDom}";
+  aiDom = "ai.${homeDom}";
+  rgbDom = "rgb.${homeDom}";
+  sfDom = "sf.${homeDom}";
+  vaultDom = "vault.${homeDom}";
+
+  abelDom = "abellan.${topDom}";
+  cobbleDom = "cobblemon.${topDom}";
 
   domains = [
-    topDom
+    homeDom
     cloudDom
     aiDom
-    mcDom
     rgbDom
     sfDom
     vaultDom
-    itpDom
+    abelDom
+    cobbleDom
   ];
 
   gitServices = [
@@ -26,7 +29,7 @@ rec {
       name = "portfolio";
       subdir = "/dist";
       repo = "https://github.com/sofushl/portfolio.git";
-      domain = topDom;
+      domain = homeDom;
       build = ''
         bun ci
         bun run gen

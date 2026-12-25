@@ -26,15 +26,18 @@
           ProtectHome = true;
           PrivateTmp = true;
           NoNewPrivileges = true;
+          RuntimeDirectory = "dns-update";
         };
 
         script = ''
+          ${pkgs.gnugrep}/bin/grep -vE '^[[:space:]]*(#|$)' "$CREDENTIALS_DIRECTORY/dns-urls" > "$RUNTIME_DIRECTORY/dns-urls"
+
           ${pkgs.wget}/bin/wget \
             --quiet \
             --timeout=30 \
             --tries=3 \
             --output-document=/dev/null \
-            --input-file="$CREDENTIALS_DIRECTORY/dns-urls"
+            --input-file="$RUNTIME_DIRECTORY/dns-urls"
         '';
       };
 

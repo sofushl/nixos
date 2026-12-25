@@ -108,7 +108,7 @@
         '';
         virtualHosts.${userconf.cloudDom} = {
           forceSSL = true;
-          enableACME = true;
+          useACMEHost = userconf.homeDom;
           extraConfig = ''
             limit_req zone=nextcloud_login burst=5 nodelay;
             limit_req_status 429;

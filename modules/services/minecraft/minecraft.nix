@@ -49,8 +49,8 @@
           ExecStart = ''
             ${mcRouter}/bin/mc-router \
               -port ${toString routerPort} \
-              -mapping ${userconf.mcDom}=${backend ports.cobbleverse} \
-              -default ${backend ports.comp}
+              -mapping ${userconf.cobbleDom}=${backend ports.cobbleverse} \
+              -mapping ${userconf.abelDom}=${backend ports.comp} 
           '';
           DynamicUser = true;
           Restart = "on-failure";

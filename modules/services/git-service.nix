@@ -198,7 +198,7 @@
           name = site.domain;
           value = {
             forceSSL = true;
-            enableACME = true;
+            useACMEHost = userconf.homeDom;
             root = "/var/www/${site.name}${site.subdir}";
             locations = site.locations;
 

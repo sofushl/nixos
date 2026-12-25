@@ -116,7 +116,7 @@
         recommendedGzipSettings = true;
 
         virtualHosts.${hostName} = {
-          enableACME = true;
+          useACMEHost = userconf.homeDom;
           forceSSL = true;
           locations."/" = {
             proxyPass = "http://127.0.0.1:${toString webuiPort}";
