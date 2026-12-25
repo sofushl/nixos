@@ -15,11 +15,9 @@
       libreoffice
       wl-clicker
       postman
-      geogebra6
       krita
       inkscape
       blender
-      prusa-slicer
       freecad
     ];
   };
