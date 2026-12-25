@@ -29,7 +29,6 @@
             cargo
             clippy
             rust-analyzer
-            rustlings
 
             cargo-generate
             pkg-config
