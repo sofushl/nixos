@@ -25,7 +25,6 @@
       keyring
       keyd
 
-      python
       rustWASM
       clangGTK
       javaFx

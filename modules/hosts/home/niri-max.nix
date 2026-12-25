@@ -9,6 +9,7 @@
       vscodium
       bun
       docker
+      python
     ];
 
     home.packages = with pkgs; [

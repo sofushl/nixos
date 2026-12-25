@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 {
-  flake.nixosModules.python =
+  flake.homeModules.python =
     { pkgs, ... }:
 
     let
@@ -14,9 +14,6 @@
           openai
           ollama
           discordpy
-
-          folium
-          osmnx
 
           wheel
           virtualenv
@@ -37,8 +34,11 @@
       );
     in
     {
-      environment.systemPackages = with pkgs; [
+      home.packages = with pkgs; [
         py
+        uv
+        ruff
+        pyright
         mpremote
         esptool
         picotool

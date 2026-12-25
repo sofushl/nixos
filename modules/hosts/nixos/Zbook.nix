@@ -29,7 +29,6 @@
       keyd
       docker
 
-      python
       rustWASM
       clangGTK
       javaFx
