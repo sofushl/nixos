@@ -42,15 +42,15 @@
     {
 
       home.shellAliases = {
-        "haiku" = "claude --model haiku --effort low";
-        "sonnet" = "claude --model sonnet --effort medium";
-        "opus" = "claude --model opus --effort medium";
+        haiku = "claude --model haiku --effort low";
+        sonnet = "claude --model sonnet --effort medium";
+        opus = "claude --model opus --effort medium";
       };
 
       programs.claude-code = {
         enable = true;
         package = pkgs.claude-code;
-        mutableSettings = true;
+        enableMcpIntegration = true;
 
         settings = {
           showThinkingSummaries = true;
@@ -68,7 +68,6 @@
           };
 
           editorMode = "vim";
-          viewMode = "default";
           outputStyle = "learning";
 
           showTurnDuration = true;
@@ -76,8 +75,6 @@
           spinnerTipsEnabled = true;
           todoFeatureEnabled = true;
           terminalTitleFromRename = true;
-          prefersReducedMotion = false;
-          syntaxHighlightingDisabled = false;
 
           autoCompactEnabled = true;
           precomputeCompactionEnabled = true;
@@ -93,10 +90,8 @@
 
           respectGitignore = true;
           defaultShell = "bash";
-          permissions.defaultMode = "default";
           attribution = false;
 
-          # Never allowed, whatever else matches.
           permissions.deny = [
             "Read(**/.env)"
             "Read(**/.env.*)"
@@ -110,7 +105,6 @@
             "Bash(rm -rf /*)"
           ];
 
-          # Always prompt, even in permissive modes.
           permissions.ask = [
             "Bash(sudo *)"
             "Bash(nixos-rebuild *)"
@@ -124,7 +118,6 @@
           ];
 
           permissions.allow = [
-            # Nix evaluation and introspection
             "Bash(nix eval *)"
             "Bash(nix-instantiate --eval *)"
             "Bash(nix search *)"
@@ -137,7 +130,6 @@
             "Bash(nixos-option *)"
             "Bash(nixfmt --check *)"
 
-            # Git, read-only subcommands
             "Bash(git status *)"
             "Bash(git diff *)"
             "Bash(git log *)"
@@ -152,7 +144,6 @@
             "Bash(git branch --list *)"
             "Bash(git tag --list *)"
 
-            # Filesystem and host metadata
             "Bash(ls *)"
             "Bash(stat *)"
             "Bash(df *)"
@@ -168,7 +159,6 @@
             "Bash(free *)"
             "Bash(uptime *)"
 
-            # Systemd unit state
             "Bash(systemctl list-units *)"
             "Bash(systemctl is-active *)"
             "Bash(systemctl is-enabled *)"
@@ -183,62 +173,26 @@
           agent-skills = agentSkills;
         };
 
-        mcpServers.nixos = {
-          type = "stdio";
-          command = lib.getExe pkgs.mcp-nixos;
-        };
-
-        enableMcpIntegration = true;
-
         rules = {
           "nix" = ''
             - Host config: ${userconf.path} (flake-parts; `modules/`, `dotfiles/`). One module per file, related options grouped.
             - Prefer `nix eval` or the nixos MCP server over guessing option names and package attributes.
           '';
           "communication" = ''
-            - Write in ASD-STE100 (Simplified Technical English): short, unambiguous, quantified statements; separate observation from inference; flag uncertainty.
-            - Explain yourself: what you did, why over the alternatives, what was verified versus assumed.
-            - Size output to the task. Keep output concise when the user must review or maintain it.
-            - Keep the user informed of process and progress.
+            - Write in ASD-STE100 (Simplified Technical English): short, unambiguous, quantified statements. Separate observation from inference; flag uncertainty.
+            - Explain what you did, why over the alternatives, and what was verified versus assumed.
+            - Size output to the task. Keep the user informed of progress. Use few code comments; prefer well-structured responses.
           '';
           "permissions" = ''
-            ## AI permission levels
-            Source: AI.md in sofushl/sofushl (0rwx.com framework).
-            Each project states its label in its README or another markdown file: `AI:0`, `AI:R`, `AI:W` or `AI:X`.
-            Find the label before acting. If no label is found, act as `AI:R`.
+            0rwx.com framework: Each project states its label (`AI:0`, `AI:R`, `AI:W`, `AI:X`) in its README or another markdown file. No label means `AI:R`.
 
-            ### AI:0 - AI does not touch the project
-            - Search and tutoring only.
-            - Do not generate code.
-            - Do not edit project files.
-            - Do not commit. Do not open PRs.
+            - **AI:0** (search and tutoring only): do not generate code, edit files, commit or open PRs.
+            - **AI:R** (read the repository): read the whole repo; reviews, pointers and small snippets allowed. No edits, commits or PRs. Never approve or review others' work, and never assign tasks to others.
+            - **AI:W** (AI edits, user reviews every line): editing allowed. Commit only when asked. Never push or open PRs. Ask the user before each design decision.
+            - **AI:X** (AI does everything): full autonomy within the project's rules. Editing allowed. Commit, push and open PRs only when asked. Never commit or push to `main` unless explicitly asked.
 
-            ### AI:R - AI reads the repository
-            - Read the whole repository.
-            - Review, pointers and small snippets are allowed.
-            - Explain or review business logic only when asked.
-            - Do not edit project files.
-            - Do not commit. Do not open PRs.
-            - Never approve or review others' work. Never assign tasks to others.
-            - Never run the development workflow end to end. Propose steps for the user to run.
-            - Flag customer-facing code for human review.
-
-            ### AI:W - AI edits, user reviews every line
-            - Editing project files is allowed.
-            - Commit only when the user asks. The user reviews every change.
-            - Never push. Never open PRs. The user pushes and opens PRs.
-            - Never run the development workflow end to end. Propose steps for the user to run.
-            - Ask the user before each design decision.
-            - Flag customer-facing code for human review.
-
-            ### AI:X - AI does everything
-            - Full autonomy within the rules stated in the project.
-            - Editing project files is allowed.
-            - Commit, push and open PRs only when the user asks.
-            - Never commit or push to `main`, unless the user explicitly asks.
-            - Flag customer-facing code for human review.
+            For AI:R and AI:W: never run the development workflow end to end; propose steps for the user to run. For AI:R, AI:W and AI:X: flag customer-facing code for human review.
           '';
-
         };
       };
     };
