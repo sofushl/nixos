@@ -12,6 +12,9 @@
 
     # REQUIRES PRESERVATION OF "/var/lib/nextcloud" AND "/var/lib/postgresql/"
 
+    let
+      block = false;
+    in
     {
       services.nextcloud = {
         enable = true;
@@ -117,10 +120,12 @@
             add_header X-Permitted-Cross-Domain-Policies none;
             add_header X-Frame-Options sameorigin;
             add_header Referrer-Policy no-referrer;
-            allow 192.168.1.0/24;
-            allow 127.0.0.1;
-            allow ::1;
-            #deny all;
+            ${lib.optionalString block ''
+              allow 192.168.1.0/24;
+              allow 127.0.0.1;
+              allow ::1;
+              deny all;
+            ''}
           '';
         };
       };
