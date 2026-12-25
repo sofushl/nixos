@@ -12,10 +12,7 @@ The host imports only `minecraft`. It imports the two servers and sets up the sh
 
 mc-router listens on public port 25565 and reads the hostname from the client handshake.
 
-- `mc.<topDom>` goes to `cobbleverse` (`127.0.0.1:25566`).
-- Any other hostname or the raw IP goes to `comp` (`127.0.0.1:25567`).
 - Ports are in `ports` in [`lib/minecraft.nix`](../../../lib/minecraft.nix). Servers bind to `127.0.0.1`, so only 25565 is open in the firewall.
-- `mc.<topDom>` also serves the BlueMap site over HTTPS (port 443). One DNS record covers both.
 - mc-router is built from source in [`lib/pkgs.nix`](../../../lib/pkgs.nix) because nixpkgs has no package. v1.57.2 is the newest release that builds with nixpkgs' Go (1.27.4).
 - Add a server: write a module like `comp.nix`, import it in `minecraft.nix`, give it a port in `ports` in `lib/minecraft.nix`, and add a `-mapping` line for its hostname in `minecraft.nix`.
 
