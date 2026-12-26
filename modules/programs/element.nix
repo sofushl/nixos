@@ -41,11 +41,11 @@
     systemd.user.services.element = {
       Unit = {
         Description = "Element";
-        PartOf = [ "graphical-session.target" ];
-        After = [ "graphical-session.target" ];
+        PartOf = [ "keyring-unlocked.target" ];
+        After = [ "keyring-unlocked.target" ];
       };
       Service.ExecStart = "${lib.getExe pkgs.element-desktop} --hidden";
-      Install.WantedBy = [ "graphical-session.target" ];
+      Install.WantedBy = [ "keyring-unlocked.target" ];
     };
   };
 }

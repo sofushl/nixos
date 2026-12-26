@@ -94,13 +94,13 @@
       systemd.user.services.vesktop = {
         Unit = {
           Description = "Vesktop";
-          PartOf = [ "graphical-session.target" ];
-          After = [ "graphical-session.target" ];
+          PartOf = [ "keyring-unlocked.target" ];
+          After = [ "keyring-unlocked.target" ];
         };
         Service.ExecStart = "${
           lib.getExe (pkgs.vesktop.override { withSystemVencord = true; })
         } --start-minimized --password-store=gnome-libsecret";
-        Install.WantedBy = [ "graphical-session.target" ];
+        Install.WantedBy = [ "keyring-unlocked.target" ];
       };
     };
 }

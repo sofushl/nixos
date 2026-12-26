@@ -14,12 +14,11 @@
       security.pam.services = {
         login.fprintAuth = lib.mkForce true;
         greetd.fprintAuth = lib.mkForce true;
-        hyprlock.fprintAuth = lib.mkForce true;
       };
     };
 
   flake.homeModules.fingerprint =
-    { ... }:
+    { pkgs, lib, ... }:
     {
       programs.hyprlock.settings.auth.fingerprint = {
         enabled = true;
@@ -27,5 +26,15 @@
         present_message = "Scanning…";
         retry_delay = 250;
       };
+
+      services.hypridle.settings.general.lock_cmd = lib.mkForce ''
+        ${pkgs.procps}/bin/pidof hyprlock || {
+          if ${pkgs.systemd}/bin/systemctl --user is-active --quiet keyring-unlocked.target; then
+            ${lib.getExe pkgs.hyprlock} --config ~/.config/hypr/hyprlock-fprint.conf
+          else
+            ${lib.getExe pkgs.hyprlock}
+          fi
+        }
+      '';
     };
 }
