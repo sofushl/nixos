@@ -39,6 +39,5 @@
         enable = true;
         enablePkexecWrapper = true;
       };
-
     };
 }
