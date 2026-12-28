@@ -29,7 +29,7 @@
 
         kernelParams = [
           "intel_pstate=active"
-          "consoleblank=60"
+          "consoleblank=300"
           "intel_iommu=on"
           "iommu=pt"
         ];
