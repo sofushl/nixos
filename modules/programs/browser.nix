@@ -48,7 +48,6 @@
 
           userChrome = ''
             :root {
-              --uc-nav-width: max(420px, 35vw);
               --lwt-accent-color: ${c.bg.primary} !important;
               --toolbar-bgcolor: ${c.bg.primary} !important;
               --toolbar-color: ${c.text.primary} !important;
@@ -107,7 +106,15 @@
 
             #navigator-toolbox {
               display: grid !important;
-              grid-template-columns: var(--uc-nav-width) minmax(0, 1fr) !important;
+              grid-template-columns: max-content minmax(0, 1fr) !important;
+            }
+
+            #urlbar-container {
+              min-width: 20em !important;
+            }
+
+            .titlebar-spacer[type="pre-tabs"] {
+              display: none !important;
             }
 
             #titlebar {
@@ -120,12 +127,7 @@
 
             #TabsToolbar {
               grid-area: 1 / 2 !important;
-              min-width: 0 !important;
               overflow: hidden !important;
-            }
-
-            #tabbrowser-tabs {
-              min-width: 0 !important;
             }
 
             #toolbar-menubar,
