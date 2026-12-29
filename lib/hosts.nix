@@ -43,10 +43,11 @@ in
     Elitebook = {
       host = "Elitebook";
       key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGAcSwH3R5VjlCT0zu2lpH9uMB9wjRbKhBY7uSsceQF2 sofushl@Elitebook";
-      disk = "nvme0n1";
+      disk = "nvme-SAMSUNG_MZVLQ512HALU-000H1_S4UHNF3R381845";
       home = "niriMax";
       extra = [ "fingerprint" ];
       bisync = true;
+      mounttmp = false;
     };
     Zbook = {
       host = "Zbook";
