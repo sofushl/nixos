@@ -18,6 +18,8 @@
         package = pkgs.opencode;
 
         settings = {
+          model = "litellm/deepseek-ai/DeepSeek-V4.1-Flash-1214";
+
           plugin = [
             "opencode-claude-auth@latest"
           ];
@@ -72,7 +74,7 @@
                 "Qwen/Qwen3.8-27B-FP8" = model "Qwen3.8 27B FP8" multimodal 174762;
                 "Inferact/GLM-5.3-NVFP4" = model "GLM-5.3 NVFP4" [ "text" ] 400000;
                 "mistralai/Mistral-Medium-3.5-128B" = model "Mistral Medium 3.5 128B" multimodal 174762;
-                "deepseek-ai/DeepSeek-V4.1-Flash-1017" = model "DeepSeek V4.1 Flash" multimodal 699050;
+                "deepseek-ai/DeepSeek-V4.1-Flash-1214" = model "DeepSeek V4.1 Flash" multimodal 699050;
                 "moonshotai/Kimi-K2.6" = model "Kimi K2.6" multimodal 174762;
               };
           };
