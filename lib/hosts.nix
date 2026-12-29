@@ -23,10 +23,11 @@ in
   hosts = {
     T2000 = {
       host = "T2000";
-      disk = "nvme0n1";
       wifiboard = "eth";
       key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMa7/X+I2BUnqYYtpIF33llzsJkU214MWAA7R5JOM94i sofushl@T2000";
+      disk = "nvme-WDC_PC_SN730_SDBPNTY-512G-1006_211613801074";
       nvidia = true;
+      mounttmp = false;
       macaddress = "48:9e:bd:75:c0:68";
     };
     Aspire = {
