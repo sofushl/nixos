@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 { self, ... }:
+
 {
   flake.nixosModules.T2000 = { userconf, ... }: {
-
     imports = with self.nixosModules; [
       base
       nix

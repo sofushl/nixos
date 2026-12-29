@@ -17,10 +17,6 @@
         enable = true;
         package = pkgs.opencode;
 
-        web = {
-          enable = true;
-        };
-
         settings = {
           plugin = [
             "opencode-claude-auth@latest"
