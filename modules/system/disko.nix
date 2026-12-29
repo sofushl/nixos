@@ -5,7 +5,7 @@
 
 {
   flake.nixosModules.disko =
-    { userconf, ... }:
+    { userconf, lib, ... }:
     {
 
       imports = [ inputs.disko.nixosModules.disko ];
@@ -17,8 +17,8 @@
         fileSystems = [
           "/nix"
           "/persistent"
-          "/tmp"
-        ];
+        ]
+        ++ lib.optional userconf.mounttmp "/tmp";
         interval = "monthly";
       };
 
@@ -37,7 +37,7 @@
       };
 
       disko.devices.disk.main = {
-        device = "/dev/${userconf.disk}";
+        device = "/dev/disk/by-id/${userconf.disk}";
         type = "disk";
 
         content.type = "gpt";
@@ -69,34 +69,38 @@
             type = "btrfs";
             extraArgs = [ "-f" ];
 
-            subvolumes = {
-              "/persistent" = {
-                mountOptions = [
-                  "subvol=persistent"
-                  "compress=zstd"
-                  "noatime"
-                ];
-                mountpoint = "/persistent";
-              };
+            subvolumes = lib.mkMerge [
+              {
+                "/persistent" = {
+                  mountOptions = [
+                    "subvol=persistent"
+                    "compress=zstd"
+                    "noatime"
+                  ];
+                  mountpoint = "/persistent";
+                };
 
-              "/nix" = {
-                mountOptions = [
-                  "subvol=nix"
-                  "compress=zstd"
-                  "noatime"
-                ];
-                mountpoint = "/nix";
-              };
+                "/nix" = {
+                  mountOptions = [
+                    "subvol=nix"
+                    "compress=zstd"
+                    "noatime"
+                  ];
+                  mountpoint = "/nix";
+                };
+              }
 
-              "/tmp" = {
-                mountOptions = [
-                  "subvol=tmp"
-                  "compress=zstd"
-                  "noatime"
-                ];
-                mountpoint = "/tmp";
-              };
-            };
+              (lib.mkIf userconf.mounttmp {
+                "/tmp" = {
+                  mountOptions = [
+                    "subvol=tmp"
+                    "compress=zstd"
+                    "noatime"
+                  ];
+                  mountpoint = "/tmp";
+                };
+              })
+            ];
           };
         };
       };

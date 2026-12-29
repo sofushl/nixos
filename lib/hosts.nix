@@ -15,6 +15,7 @@ in
     disk = "sda";
     home = "headless";
     macaddress = null;
+    mounttmp = true;
     system = "x86_64-linux";
     extra = [ ];
   };
@@ -22,7 +23,6 @@ in
   hosts = {
     T2000 = {
       host = "T2000";
-      state = "26.11";
       disk = "nvme0n1";
       wifiboard = "eth";
       key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMa7/X+I2BUnqYYtpIF33llzsJkU214MWAA7R5JOM94i sofushl@T2000";
@@ -50,11 +50,12 @@ in
     Zbook = {
       host = "Zbook";
       key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBy09roMaMEGDDAw8M7eEjHbmxlyiPBAgoOxh6N5qou+ sofushl@Zbook";
-      disk = "nvme1n1";
+      disk = "nvme-WDC_PC_SN730_SDBPNTY-512G-1006_2122FK486308";
       home = "niriMax";
       extra = [ "homeMonitor" ];
       bisync = true;
       nvidia = true;
+      mounttmp = false;
       windows-esp-label = "7e3c9738-c768-454e-93b2-281d01df73db";
     };
 
