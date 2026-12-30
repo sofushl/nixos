@@ -69,8 +69,5 @@
         ];
       };
     };
-
-    powerManagement.cpuFreqGovernor = "powersave";
   };
-
 }

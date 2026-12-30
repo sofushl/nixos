@@ -72,8 +72,6 @@
       sudo efibootmgr -n "$(efibootmgr | sed -n 's/^Boot\([0-9A-F]*\)\* Windows Boot Manager.*/\1/p')" && systemctl reboot
     '';
     time.hardwareClockInLocalTime = true;
-
-    powerManagement.cpuFreqGovernor = "powersave";
   };
 
   flake.homeModules.homeMonitor = { lib, pkgs, ... }: {

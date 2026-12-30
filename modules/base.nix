@@ -30,6 +30,7 @@
       };
 
       system.stateVersion = userconf.state;
+      powerManagement.cpuFreqGovernor = "powersave";
 
       users.users.root.hashedPasswordFile = "/var/lib/secrets/${userconf.username}.hash";
       security.sudo.wheelNeedsPassword = true;
