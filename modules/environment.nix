@@ -25,17 +25,16 @@
           nvme-cli
         ];
 
-        # Custom build commands for using the flake instead of configuration.nix
         shellAliases = {
           nixos = "cd $NIXOS_CONFIG";
 
           nixos-switch = ''
             git -C ${userconf.path} add -N -A
-            sudo nixos-rebuild switch --flake ${userconf.path}/#${userconf.host}'';
+            sudo -v && sudo nixos-rebuild switch --flake ${userconf.path}/#${userconf.host} |& ${lib.getExe pkgs.nix-output-monitor}'';
 
           nixos-boot = ''
             git -C ${userconf.path} add -N -A
-            sudo nixos-rebuild boot --flake ${userconf.path}/#${userconf.host}'';
+            sudo -v && sudo nixos-rebuild boot --flake ${userconf.path}/#${userconf.host} |& ${lib.getExe pkgs.nix-output-monitor}'';
 
           nixos-update = ''
             sudo nix flake update --flake ${userconf.path}
@@ -59,7 +58,6 @@
             sudo chmod 0400 /var/lib/secrets/${userconf.username}.hash
           '';
 
-          # Eduroam password for the declarative NetworkManager profile
           mkedupass = ''
             sudo install -d -m 0700 -o root -g root /var/lib/secrets
             read -rsp "eduroam password: " p && echo
@@ -82,60 +80,67 @@
       ];
     };
 
-  flake.homeModules.environment = { pkgs, userconf, ... }: {
-    home.packages = with pkgs; [
-      btop
-      lazygit
-      trash-cli
-      trickle
+  flake.homeModules.environment =
+    {
+      pkgs,
+      lib,
+      userconf,
+      ...
+    }:
+    {
+      home.packages = with pkgs; [
+        btop
+        lazygit
+        trash-cli
+        nix-output-monitor
 
-      wget
-      curl
-      gzip
-      zip
-      ripgrep
-      fd
-      fzf
-      unzip
-      imagemagick
-      ast-grep
-      lldpd
-      dnsutils
-      pciutils
-    ];
+        wget
+        curl
+        gzip
+        zip
+        ripgrep
+        fd
+        fzf
+        unzip
+        imagemagick
+        ast-grep
+        lldpd
+        dnsutils
+        pciutils
+      ];
 
-    home = {
-      shellAliases = {
-        home = "cd $HOME_MANAGER_CONFIG";
+      home = {
+        shellAliases = {
+          home = "cd $HOME_MANAGER_CONFIG";
 
-        home-switch = ''
-          git -C ${userconf.path} add -N -A
-          nix run nixpkgs#home-manager -- switch --flake ${userconf.path}#${userconf.type}'';
+          home-switch = ''
+            git -C ${userconf.path} add -N -A
+            nix run nixpkgs#home-manager -- switch --flake ${userconf.path}#${userconf.type} |& ${lib.getExe pkgs.nix-output-monitor}'';
 
-        home-clean = ''
-          nix-collect-garbage -d
-          nh clean all
-          nix store optimise
-          sudo fstrim -av
-        '';
+          home-clean = ''
+            nix-collect-garbage -d
+            nh clean all
+            nix store optimise
+            sudo fstrim -av
+          '';
 
-        home-pull = ''
-          git -C ${userconf.path} pull
-          home-switch'';
+          home-pull = ''
+            git -C ${userconf.path} pull
+            home-switch'';
 
-        home-update = ''
-          yes | sudo apt update
-          yes | sudo apt upgrade
-          yes | sudo apt autopurge
-          home-pull'';
+          home-update = ''
+            yes | sudo apt update
+            yes | sudo apt upgrade
+            yes | sudo apt autopurge
+            home-pull'';
 
-        home-manager = "home-manager --flake ${userconf.path}#${userconf.type}";
-      };
-      sessionVariables = {
-        NIXOS_OZONE_WL = "1";
-        NIXPKGS_ALLOW_UNFREE = 1;
-        HOME_MANAGER_CONFIG = userconf.path;
+          home-manager = "home-manager --flake ${userconf.path}#${userconf.type}";
+        };
+        sessionVariables = {
+          NIXOS_OZONE_WL = "1";
+          NIXPKGS_ALLOW_UNFREE = 1;
+          HOME_MANAGER_CONFIG = userconf.path;
+        };
       };
     };
-  };
 }
