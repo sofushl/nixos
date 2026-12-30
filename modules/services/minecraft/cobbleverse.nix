@@ -95,8 +95,8 @@
           spawn-protection = 0;
           enable-command-block = true;
 
-          simulation-distance = 8;
-          view-distance = 12;
+          simulation-distance = 5;
+          view-distance = 10;
 
           enforce-secure-profile = false;
           sync-chunk-writes = false;
