@@ -18,6 +18,7 @@
         resvg
         imagemagick
         wl-clipboard
+        _7zz-rar
       ];
     in
     {
@@ -25,18 +26,15 @@
         yazi = {
           enable = true;
           enableBashIntegration = true;
-
+          package = (pkgs.yazi.override { _7zz = pkgs._7zz-rar; });
           theme.mgr.syntect_theme = "${yaziVscodeDarkPlus}/tmtheme.xml";
+          plugins.bypass = yaziBypass;
 
           settings.mgr = {
             show_hidden = false;
             sort_dir_first = true;
             sort_reverse = false;
             show_symlink = false;
-          };
-
-          plugins = {
-            bypass = yaziBypass;
           };
 
           keymap = {
