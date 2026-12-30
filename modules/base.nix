@@ -60,8 +60,6 @@
           autodetect = true;
         };
 
-        fwupd.enable = true;
-
         journald.settings.Journal.SystemMaxUse = "500M";
       };
 
